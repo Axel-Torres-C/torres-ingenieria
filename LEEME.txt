@@ -1,0 +1,78 @@
+NUEVA WEB · TORRES & INGENIERÍA
+================================
+
+QUÉ HAY EN ESTA CARPETA
+- index.html ............ La página: diseño estilo Apple con el fondo del flyer,
+                          catálogo, entrada de cada app, login/registro, pagos con QR,
+                          Mis licencias y guía de instalación.
+- apps.js ............... Las publicaciones: ALBAÑILERÍA ESTRUCTURAL, DISEÑO DE
+                          PAVIMENTOS y ENSAYO CBR (HP 50g), y la plantilla para agregar más.
+- img/apps/... .......... Iconos, capturas, calculadoras y portadas de cada app.
+- img/og-compartir.jpg .. Imagen que aparece al compartir el enlace por WhatsApp o Facebook.
+- img/pagos/ ............ Aquí van tus códigos QR (ver paso 1).
+
+Tus index.html y apps.js anteriores (en la carpeta de arriba) no se tocaron.
+
+
+ANTES DE PUBLICAR
+1. QR de pago. Pon tus imágenes en img/pagos/ con estos nombres exactos:
+      qr-yape.png    qr-dale.png    qr-paypal.png
+   Mientras no estén, la ventana de pago dice «QR no disponible. Usa el número».
+
+2. Precios. En apps.js, ALBAÑILERÍA ESTRUCTURAL y ENSAYO CBR tienen  precio: ''
+   y la página dice «Precio a consultar». Escribe el tuyo, ej.  precio: 'S/ 45.00'.
+   DISEÑO DE PAVIMENTOS quedó en 'S/ 35.00' (el precio de tu apps.js anterior).
+
+3. Demos. ruta_demo es el nombre EXACTO del archivo en el bucket «programas-demo».
+   - ALBAÑILERÍA: 'ALBA_DEMO.hpappdir.zip'. Cámbialo si tu archivo se llama distinto.
+   - PAVIMENTOS y CBR: vacío, la página dice «Demo próximamente».
+     Cuando subas su demo, escribe aquí su nombre.
+
+4. PayPal.me. En index.html, sección CONFIGURACIÓN, cambia «tuusuario» en
+   ENLACE_PAYPAL_ME. Mientras diga tuusuario, ese botón no se muestra.
+
+5. Vista previa al compartir. En index.html cambia og:image por la dirección
+   completa, ej. https://TU-USUARIO.github.io/TU-REPOSITORIO/img/og-compartir.jpg
+
+
+SUBIR A GITHUB PAGES
+- Sube todo el contenido de esta carpeta (index.html, apps.js e img/) a la raíz de tu
+  repositorio, reemplazando el index.html y el apps.js anteriores.
+- Todas las rutas son relativas: funciona en usuario.github.io/repositorio/.
+
+
+SUPABASE (ya está configurado; la lógica es la misma)
+- signUp con options.data.username (para tu trigger on_auth_user_created).
+- Login con usuario o correo: si no tiene «@», llama al RPC obtener_email_por_username.
+- Lee perfiles_usuarios y licencias_compradas (por user_id, más reciente primero).
+- Descargas con createSignedUrl(ruta, 60) en programas-demo y programas-privados.
+  Novedad: se pide con { download: true } para que el archivo se descargue directo,
+  sin abrir otra pestaña.
+- Si tienes activada la confirmación de correo: en Supabase › Authentication ›
+  URL Configuration › Site URL, pon la dirección de tu GitHub Pages para que el
+  enlace del correo vuelva a tu página.
+
+
+ENLACES DIRECTOS (para compartir)
+- Portada ............ tu-sitio/
+- Catálogo ........... tu-sitio/#/apps
+- Una app ............ tu-sitio/#/app/albanileria-estructural
+                       tu-sitio/#/app/diseno-de-pavimentos
+                       tu-sitio/#/app/ensayo-cbr-hp50g
+- Mis licencias ...... tu-sitio/#/licencias
+- Guía ............... tu-sitio/#/instalar
+- Contacto ........... tu-sitio/#/contacto
+
+
+AGREGAR UNA APP NUEVA
+- Copia la PLANTILLA del inicio de apps.js, pégala arriba dentro de ENTRADAS_APPS y
+  cambia los datos. Las clases ti-... (funciones, normativa, capturas, avisos, pasos,
+  tabla, video) están explicadas en el mismo archivo.
+- Portada: una imagen 16:9. Puedes usar el flyer de la app exportado (1920 × 1080).
+
+
+AL HABILITAR UNA LICENCIA (tabla licencias_compradas)
+- nombre_programa: usa el nombre de la app (ej. ALBAÑILERÍA ESTRUCTURAL) para que
+  aparezca con su icono en Mis licencias.
+- ruta_archivo_privado: carpeta del UUID del cliente + archivo,
+  ej. 3f2a.../ALBA_v441.hpappdir.zip

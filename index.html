@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Torres &amp; Ingeniería · Apps para HP Prime y HP 50g</title>
+<meta name="description" content="Apps de ingeniería civil para las calculadoras HP Prime y HP 50g: Albañilería Estructural, Diseño de Pavimentos y Ensayo CBR. Descarga la demo gratis y activa tu licencia con el serial de tu calculadora.">
+<meta name="theme-color" content="#060f2a">
+<!-- Vista previa al compartir el enlace (WhatsApp, Facebook).
+     Cuando publiques en GitHub Pages, cambia la imagen por su dirección completa,
+     ej. https://TU-USUARIO.github.io/TU-REPOSITORIO/img/og-compartir.jpg -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Torres &amp; Ingeniería · Apps para HP Prime y HP 50g">
+<meta property="og:description" content="Albañilería Estructural, Diseño de Pavimentos y Ensayo CBR. Demo gratis y licencia por serial.">
+<meta property="og:image" content="img/og-compartir.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230b1d4d'/%3E%3Cstop offset='1' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Crect x='19' y='10' width='26' height='44' rx='5' fill='none' stroke='%2322d3ee' stroke-width='3.5'/%3E%3Crect x='24' y='16' width='16' height='10' rx='2' fill='%2322d3ee'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='26' cy='34' r='2.2'/%3E%3Ccircle cx='32' cy='34' r='2.2'/%3E%3Ccircle cx='38' cy='34' r='2.2'/%3E%3Ccircle cx='26' cy='42' r='2.2'/%3E%3Ccircle cx='32' cy='42' r='2.2'/%3E%3Ccircle cx='38' cy='42' r='2.2'/%3E%3C/g%3E%3C/svg%3E">
+<script>if (/^#\/(app\/|licencias|instalar|guia)/.test(location.hash)) document.documentElement.classList.add('ruta-interna');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<!--
+  =====================================================================
+  TORRES & INGENIERÍA · index.html
+  ---------------------------------------------------------------------
+  · Las apps se publican en apps.js (no hace falta tocar este archivo).
+  · Tus datos (Supabase, WhatsApp, Yape, Dale, PayPal) están al inicio
+    del último bloque de código (script), en «CONFIGURACIÓN».
+  · Imágenes QR: súbelas a img/pagos/ como qr-yape.png, qr-dale.png y
+    qr-paypal.png.
+  · Rutas del sitio: #/ (portada) · #/app/<id> (entrada) ·
+    #/licencias · #/instalar · #/apps · #/contacto
+  =====================================================================
+-->
+<style>
+/* =====================================================================
+   1. BASE · colores de la página estilo Apple + acentos del flyer
+   ===================================================================== */
+:root{
+  --azul:#0071e3; --azul-h:#0077ed; --azul-link:#0066cc;
+  --cian:#22d3ee; --agua:#5eead4; --naranja:#f59e0b;
+  --tinta:#1d1d1f; --texto:#333336; --gris:#6e6e73; --gris-2:#86868b;
+  --fondo:#ffffff; --fondo-2:#f5f5f7;
+  --linea:#d2d2d7; --linea-2:#e8e8ed;
+  --ok:#1a7f37; --ok-bg:#e9f7ee; --error:#c9341f; --error-bg:#fdeeec;
+  --alerta:#a14d00; --alerta-bg:#fff4e5; --info:#0b5cad; --info-bg:#eef5ff;
+  --wa:#1fae55; --wa-h:#1b9a4b;
+  --yape:#742284; --dale:#e11d48; --paypal:#003087;
+  --r-xl:28px; --r-l:22px; --r-m:16px; --r-s:12px;
+  --ancho:1120px; --nav-h:56px;
+  --fuente:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+  --flyer:
+    radial-gradient(900px 600px at 78% 45%,rgba(37,99,235,.45),rgba(37,99,235,0) 70%),
+    radial-gradient(700px 500px at 8% 0%,rgba(34,211,238,.16),rgba(34,211,238,0) 70%),
+    radial-gradient(600px 400px at 45% 110%,rgba(94,234,212,.10),rgba(94,234,212,0) 70%),
+    linear-gradient(160deg,#08173d 0%,#060f2a 55%,#030818 100%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--fuente);color:var(--tinta);background:var(--fondo);line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img{max-width:100%;display:block}
+a{color:var(--azul-link);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4{text-wrap:balance}
+:focus-visible{outline:3px solid rgba(0,113,227,.5);outline-offset:2px}
+.hidden{display:none !important}
+.ruta-interna #vista-inicio{display:none}
+.sin-scroll{overflow:hidden}
+.contenedor{max-width:var(--ancho);margin:0 auto;padding:0 22px}
+.contenedor--estrecho{max-width:900px}
+.eyebrow{display:block;font-size:15px;font-weight:600;color:var(--gris)}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.2;cursor:pointer;text-decoration:none !important;white-space:nowrap;transition:background-color .2s,box-shadow .2s,color .2s,opacity .2s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn--azul{background:var(--azul);color:#fff}
+.btn--azul:hover{background:var(--azul-h)}
+.btn--gris{background:#e8e8ed;color:var(--tinta)}
+.btn--gris:hover{background:#dcdce1}
+.btn--contorno{background:transparent;color:var(--azul-link);box-shadow:inset 0 0 0 1.5px currentColor}
+.btn--claro{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.btn--claro:hover{background:rgba(255,255,255,.18)}
+.btn--wa{background:var(--wa);color:#fff}
+.btn--wa:hover{background:var(--wa-h)}
+.btn--paypal{background:var(--paypal);color:#fff}
+.btn--grande{min-height:50px;padding:0 26px;font-size:17px}
+.btn--s{min-height:36px;padding:0 14px;font-size:14px}
+.btn--bloque{width:100%}
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.btn.cargando{opacity:.85;cursor:progress}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:gira .7s linear infinite;flex:none}
+@keyframes gira{to{transform:rotate(360deg)}}
+.enlace-flecha{display:inline-flex;align-items:center;gap:2px;font-size:17px;font-weight:500;color:var(--azul-link)}
+.enlace-flecha--claro{color:#7cc4ff}
+
+/* ---------- Chips ---------- */
+.chip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:999px;background:var(--fondo-2);color:var(--tinta);font-size:12px;font-weight:600;white-space:nowrap}
+.chip svg{width:13px;height:13px}
+.chip--calc{background:#e8f0fe;color:#1a56c4}
+.chip--calc[data-calc="HP 50g"]{background:#e3f6f3;color:#0f766e}
+.chip--ok{background:var(--ok-bg);color:var(--ok)}
+
+/* =====================================================================
+   2. NAVEGACIÓN (translúcida, como la página estilo Apple)
+   ===================================================================== */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.08)}
+.nav__in{display:flex;align-items:center;gap:16px;height:var(--nav-h)}
+.marca{display:flex;align-items:center;gap:10px;color:var(--tinta);font-weight:700;font-size:16px;letter-spacing:-.02em;white-space:nowrap;text-decoration:none !important}
+.marca__logo{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#0b1d4d,#1d4ed8);box-shadow:inset 0 0 0 1px rgba(34,211,238,.35);flex:none}
+.marca__logo svg{width:18px;height:18px}
+.marca .amp{color:var(--azul)}
+.nav__links{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav__links a{padding:8px 12px;border-radius:999px;font-size:14px;color:var(--tinta);opacity:.78;text-decoration:none;transition:opacity .2s,background-color .2s}
+.nav__links a:hover{opacity:1;background:rgba(0,0,0,.04)}
+.nav__links a.activo{opacity:1;font-weight:600}
+.nav__der{display:flex;align-items:center;gap:8px}
+.nav__hamb{display:none;width:40px;height:40px;border:0;border-radius:12px;background:transparent;cursor:pointer;place-items:center}
+.nav__hamb svg{width:22px;height:22px}
+.usuario{position:relative}
+.usuario__btn{display:flex;align-items:center;gap:8px;height:36px;padding:0 10px 0 4px;border:0;border-radius:999px;background:rgba(0,0,0,.05);cursor:pointer;font-size:14px;font-weight:600;max-width:220px}
+.usuario__btn:hover{background:rgba(0,0,0,.08)}
+.usuario__btn svg{width:14px;height:14px;color:var(--gris)}
+.usuario__nombre{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,#1d4ed8,#22d3ee);color:#fff;font-size:13px;font-weight:700}
+.avatar--g{width:44px;height:44px;font-size:18px}
+.usuario__menu{position:absolute;right:0;top:calc(100% + 8px);min-width:250px;padding:8px;border-radius:16px;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 24px 60px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);display:none}
+.usuario.abierto .usuario__menu{display:block;animation:sube .2s ease}
+.usuario__info{display:flex;flex-direction:column;padding:10px 12px 12px;margin-bottom:6px;border-bottom:1px solid var(--linea-2)}
+.usuario__info b{font-size:15px}
+.usuario__info span{font-size:13px;color:var(--gris);overflow:hidden;text-overflow:ellipsis}
+.usuario__menu a,.usuario__menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;font-size:14px;color:var(--tinta);text-align:left;cursor:pointer;text-decoration:none}
+.usuario__menu a:hover,.usuario__menu button:hover{background:var(--fondo-2)}
+.usuario__menu svg{width:18px;height:18px;color:var(--gris)}
+
+/* =====================================================================
+   3. PORTADA · héroe con el fondo del flyer
+   ===================================================================== */
+.hero{position:relative;overflow:hidden;color:#fff;background:var(--flyer)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.22;pointer-events:none;
+  background-image:linear-gradient(rgba(120,160,230,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,230,.18) 1px,transparent 1px);background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(900px 600px at 30% 45%,#000 30%,transparent 80%);mask-image:radial-gradient(900px 600px at 30% 45%,#000 30%,transparent 80%)}
+.hero__in{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:40px;padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+.hero__eyebrow{font-size:14px;font-weight:800;letter-spacing:.3em;color:var(--cian);text-shadow:0 0 18px rgba(34,211,238,.5)}
+.hero__titulo{margin:16px 0 0;max-width:600px;font-size:clamp(44px,5.6vw,72px);line-height:1.02;font-weight:800;letter-spacing:-.045em;text-shadow:0 0 40px rgba(56,189,248,.35)}
+.hero__sub{margin:22px 0 0;max-width:520px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#c7d2ea}
+.hero__cta{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.hero__datos{list-style:none;margin:44px 0 0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:16px 44px}
+.hero__datos li{display:flex;flex-direction:column}
+.hero__datos b{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.hero__datos span{font-size:13px;color:#8fa6cf}
+.hero__visual{position:relative;height:clamp(420px,44vw,560px)}
+.hero__halo{position:absolute;left:50%;top:50%;width:90%;height:80%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(34,211,238,.28),rgba(37,99,235,.12) 55%,transparent);filter:blur(10px)}
+.hero__calc{position:absolute;height:90%;width:auto;filter:drop-shadow(0 34px 44px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(34,211,238,.25))}
+.hero__calc--1{left:6%;top:10%;transform:rotate(-6deg)}
+.hero__calc--2{right:6%;top:0;transform:rotate(5deg)}
+.hero__chip{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:16px;background:rgba(14,26,54,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(94,180,255,.35);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 24px rgba(34,211,238,.15);color:#fff;text-decoration:none !important;transition:transform .25s,border-color .25s}
+.hero__chip:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.7)}
+.hero__chip-ico{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:12px;background:#fff}
+.hero__chip-ico img{width:38px;height:38px;image-rendering:pixelated}
+.hero__chip b{display:block;font-size:14px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.hero__chip small{display:block;font-size:12px;color:#8fa6cf;white-space:nowrap}
+.hero__chip--1{left:-4%;top:0}
+.hero__chip--2{right:-5%;top:54%}
+.hero__chip--3{left:8%;bottom:2%}
+.aparece{animation:sube .7s cubic-bezier(.2,.8,.2,1) both}
+.aparece--2{animation-delay:.08s}.aparece--3{animation-delay:.16s}.aparece--4{animation-delay:.24s}
+
+/* ---------- Secciones ---------- */
+.seccion{padding:clamp(64px,8vw,104px) 0;scroll-margin-top:var(--nav-h)}
+.seccion--gris{background:var(--fondo-2)}
+.seccion__cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;margin-bottom:36px}
+.titulo-seccion{margin:0;font-size:clamp(34px,4.4vw,56px);line-height:1.06;font-weight:700;letter-spacing:-.035em}
+.titulo-seccion--s{font-size:clamp(28px,3vw,36px)}
+.sub-seccion{margin:14px 0 0;max-width:620px;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--gris)}
+
+/* ---------- Filtro (control segmentado) ---------- */
+.segmentos{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:#e3e3e8}
+.segmento{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border:0;border-radius:999px;background:transparent;font-size:14px;font-weight:600;color:var(--tinta);cursor:pointer;transition:background-color .2s,box-shadow .2s,color .2s;white-space:nowrap}
+.segmento.activo{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.04)}
+.segmento .cuenta{font-size:12px;font-weight:600;color:var(--gris)}
+.segmentos--bloque{display:flex;width:100%}
+.segmentos--bloque .segmento{flex:1;justify-content:center;padding:9px 8px}
+
+/* ---------- Tarjetas de apps ---------- */
+.grid-apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
+.tarjeta{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:var(--r-l);overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.05),0 2px 6px rgba(0,0,0,.04);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.tarjeta:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(0,0,0,.04),0 24px 50px rgba(0,0,0,.12)}
+.tarjeta__portada{display:block;aspect-ratio:16/9;overflow:hidden;background:#081634}
+.tarjeta__portada img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tarjeta:hover .tarjeta__portada img{transform:scale(1.035)}
+.tarjeta__cuerpo{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
+.tarjeta__meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tarjeta__icono{width:38px;height:38px;border-radius:9px;image-rendering:pixelated;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.tarjeta__etq{font-size:12px;font-weight:700;color:#bf4800}
+.tarjeta__ver{margin-left:auto;font-size:12px;font-weight:500;color:var(--gris)}
+.tarjeta__titulo{margin:14px 0 0;font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.025em}
+.tarjeta__titulo a{color:var(--tinta);text-decoration:none}
+.tarjeta__titulo a::after{content:"";position:absolute;inset:0;z-index:1}
+.tarjeta__norma{margin:6px 0 0;font-size:14px;font-weight:600;color:#0f766e}
+.tarjeta__resumen{flex:1;margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--gris)}
+.tarjeta__pie{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--linea-2)}
+.tarjeta__pie .enlace-flecha{font-size:15px}
+.precio{display:flex;flex-direction:column}
+.precio span{font-size:12px;font-weight:500;color:var(--gris)}
+.precio b{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.precio b.consultar,.consultar{color:var(--gris)}
+.precio b.consultar{font-size:16px;font-weight:600}
+.tarjeta__acciones{position:relative;z-index:2;display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.vacio{margin:24px 0 0;padding:36px;border-radius:var(--r-l);background:#fff;text-align:center;color:var(--gris)}
+
+/* ---------- Cómo funciona ---------- */
+.pasos-grid{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.pasos-grid li{padding:28px;border-radius:var(--r-l);background:var(--fondo-2)}
+.num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--tinta);color:#fff;font-size:17px;font-weight:700}
+.pasos-grid h3{margin:18px 0 0;font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.pasos-grid p{margin:8px 0 0;font-size:16px;line-height:1.47;color:var(--gris)}
+
+/* ---------- Banda de contacto (estilo flyer) ---------- */
+.banda{position:relative;overflow:hidden;color:#fff;text-align:center;background:var(--flyer);scroll-margin-top:var(--nav-h)}
+.banda::before{content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;background-image:linear-gradient(rgba(120,160,230,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,230,.18) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(700px 400px at 50% 50%,#000 20%,transparent 80%);mask-image:radial-gradient(700px 400px at 50% 50%,#000 20%,transparent 80%)}
+.banda__in{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(72px,9vw,120px)}
+.etiqueta-naranja{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(245,158,11,.14);color:#fcd34d;font-size:12px;font-weight:800;letter-spacing:.16em;box-shadow:inset 0 0 0 1px rgba(245,158,11,.5)}
+.etiqueta-naranja svg{width:15px;height:15px}
+.banda h2{margin:22px 0 0;font-size:clamp(38px,5.4vw,68px);line-height:1.03;font-weight:800;letter-spacing:-.04em;text-shadow:0 0 40px rgba(56,189,248,.35)}
+.banda p{margin:18px 0 0;max-width:580px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#c7d2ea}
+.banda__cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+
+/* =====================================================================
+   4. ENTRADA INDIVIDUAL (artículo + tarjeta de compra fija)
+   ===================================================================== */
+.vista-entrada{padding:26px 0 96px}
+.migas{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:26px;font-size:13px;color:var(--gris)}
+.migas a{color:var(--gris)}
+.migas a:hover{color:var(--azul-link)}
+.migas svg{width:12px;height:12px}
+.articulo-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start}
+.articulo__marca{display:flex;align-items:center;gap:18px}
+.articulo__icono{width:76px;height:76px;border-radius:18px;image-rendering:pixelated;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.08)}
+.articulo__etq{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#bf4800}
+.articulo__titulo{margin:6px 0 0;font-size:clamp(34px,4.6vw,56px);line-height:1.04;font-weight:800;letter-spacing:-.04em}
+.articulo__eslogan{margin:20px 0 0;font-size:clamp(20px,2vw,26px);line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.articulo__meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.articulo__meta span{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:var(--fondo-2);font-size:13px;font-weight:500;color:var(--texto)}
+.articulo__portada{margin:30px 0 0;aspect-ratio:16/9;border-radius:var(--r-l);overflow:hidden;background:#081634;box-shadow:0 30px 60px rgba(8,22,52,.18);cursor:zoom-in}
+.articulo__portada img{width:100%;height:100%;object-fit:cover}
+.compartir{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:52px;padding-top:24px;border-top:1px solid var(--linea-2)}
+.compartir > span{margin-right:auto;font-size:15px;font-weight:600}
+.lateral{position:sticky;top:calc(var(--nav-h) + 22px)}
+.lateral__tarjeta{padding:24px;border-radius:var(--r-l);background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 22px 50px rgba(0,0,0,.08)}
+.lateral__cab{display:flex;align-items:center;gap:12px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--linea-2)}
+.lateral__cab img{width:38px;height:38px;border-radius:12px;image-rendering:pixelated;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.lateral__cab b{display:block;font-size:17px;letter-spacing:-.02em;line-height:1.2}
+.lateral__cab span{display:block;font-size:13px;color:var(--gris)}
+.lateral__etq{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
+.lateral__precio{margin:4px 0 18px;font-size:34px;font-weight:800;letter-spacing:-.03em}
+.lateral__precio.consultar{font-size:22px}
+.lateral__acciones{display:flex;flex-direction:column;gap:10px}
+.lateral__nota{display:flex;gap:8px;align-items:flex-start;margin:14px 0 0;padding:10px 12px;border-radius:12px;background:var(--fondo-2);font-size:13px;line-height:1.4;color:var(--texto)}
+.lateral__nota svg{width:16px;height:16px;flex:none;margin-top:1px;color:var(--gris)}
+.lateral__lista{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14px;color:var(--texto)}
+.lateral__lista li{display:flex;gap:9px;align-items:flex-start}
+.lateral__lista svg{width:17px;height:17px;flex:none;margin-top:1px;color:var(--ok)}
+.ficha{margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--linea-2);display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13px}
+.ficha dt{color:var(--gris)}
+.ficha dd{margin:0;font-weight:600;text-align:right}
+.lateral__ayuda{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:14px;font-weight:500}
+.lateral__ayuda svg{width:17px;height:17px}
+.otras{margin-top:80px;padding-top:56px;border-top:1px solid var(--linea-2)}
+.otras .grid-apps{margin-top:28px}
+.barra-compra{display:none}
+
+/* =====================================================================
+   5. CLASES PARA EL CONTENIDO DE apps.js (ti-*)
+   ===================================================================== */
+.art-contenido{margin-top:38px;font-size:17px;line-height:1.6;color:var(--texto)}
+.art-contenido > * + *{margin-top:18px}
+.art-contenido p{margin-bottom:0}
+.art-contenido h3{margin:52px 0 0;font-size:clamp(24px,2.6vw,30px);line-height:1.15;font-weight:700;letter-spacing:-.03em;color:var(--tinta)}
+.art-contenido h3 + p{margin-top:10px;color:var(--gris)}
+.art-contenido ul:not([class]),.art-contenido ol:not([class]){padding-left:22px}
+.art-contenido img{cursor:zoom-in}
+code{font-family:var(--mono);font-size:.86em;padding:.1em .4em;border-radius:6px;background:var(--fondo-2);border:1px solid var(--linea-2);color:var(--tinta);white-space:nowrap}
+kbd{display:inline-block;font-family:var(--fuente);font-size:.8em;font-weight:600;padding:.12em .5em;border-radius:6px;background:#fff;border:1px solid var(--linea);box-shadow:0 1px 0 var(--linea);color:var(--tinta)}
+.ti-lead{font-size:clamp(19px,1.8vw,22px);line-height:1.45;font-weight:500;letter-spacing:-.012em;color:var(--tinta)}
+.ti-nota{font-size:13px !important;color:var(--gris);margin-top:10px !important}
+.ti-normativa{display:flex;flex-wrap:wrap;gap:10px}
+.ti-norma{display:inline-flex;align-items:baseline;gap:8px;padding:10px 14px;border-radius:12px;background:var(--fondo-2);font-size:14px;line-height:1.3;color:var(--gris)}
+.ti-norma b{font-size:15px;font-weight:700;color:#0f766e;white-space:nowrap}
+.ti-funciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.ti-funcion{display:flex;flex-direction:column;gap:6px;min-width:0;padding:22px;border-radius:20px;background:var(--fondo-2);overflow:hidden}
+.ti-funcion__etiqueta{font-size:13px;font-weight:600;color:var(--gris)}
+.ti-funcion h4{margin:0;font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.02em;color:var(--tinta)}
+.ti-funcion p{margin:0;font-size:15px;line-height:1.45;color:var(--gris)}
+.ti-funcion > p{margin-bottom:16px}
+.ti-funcion > img,.ti-funcion > .ti-formula{margin:auto -22px -22px;width:calc(100% + 44px);max-width:none;aspect-ratio:4/3;border-radius:0 0 20px 20px}
+.ti-funcion > img{object-fit:cover;border-top:1px solid rgba(0,0,0,.06)}
+.ti-formula{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;border-radius:14px;background:radial-gradient(closest-side,rgba(37,99,235,.35),transparent),#060f2a;color:#fff;font-size:clamp(26px,2.6vw,34px);font-weight:700;letter-spacing:-.02em;text-align:center;line-height:1.1}
+.ti-formula small{font-size:14px;font-weight:500;letter-spacing:0;color:#8fa6cf}
+.ti-lista{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.ti-lista li{position:relative;padding-left:30px}
+.ti-lista li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--ok-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a7f37' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.ti-chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ti-chips li{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea);font-size:14px;font-weight:500;color:var(--tinta)}
+.ti-capturas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.ti-captura{margin:0}
+.ti-captura img{width:100%;height:auto;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.ti-captura figcaption{margin-top:10px;font-size:14px;line-height:1.4;color:var(--gris)}
+.ti-pixel{image-rendering:auto}
+.ti-calculadora{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;padding:30px;border-radius:var(--r-l);background:var(--flyer)}
+.ti-calculadora img{max-height:520px;width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6)) drop-shadow(0 0 36px rgba(34,211,238,.3))}
+.ti-calculadora figcaption{font-size:14px;color:#c7d2ea}
+.ti-aviso{position:relative;padding:16px 18px 16px 50px;border-radius:16px;font-size:15px;line-height:1.5;background:var(--fondo-2);color:var(--texto)}
+.ti-aviso::before{content:"i";position:absolute;left:16px;top:16px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 var(--fuente);background:var(--gris);color:#fff}
+.ti-aviso--info{background:var(--info-bg)}
+.ti-aviso--info::before{background:var(--info)}
+.ti-aviso--ok{background:var(--ok-bg)}
+.ti-aviso--ok::before{content:"✓";background:var(--ok)}
+.ti-aviso--alerta{background:var(--alerta-bg)}
+.ti-aviso--alerta::before{content:"!";background:#d97706}
+.ti-pasos{list-style:none;padding:0;counter-reset:tipaso;display:flex;flex-direction:column;gap:14px}
+.ti-pasos li{position:relative;padding-left:46px;min-height:32px;font-size:16px;line-height:1.5}
+.ti-pasos li::before{counter-increment:tipaso;content:counter(tipaso);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--tinta);color:#fff;font-size:14px;font-weight:700}
+.ti-tabla{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--linea-2)}
+.ti-tabla th{padding:12px 16px;background:var(--fondo-2);text-align:left;font-size:13px;font-weight:600;color:var(--gris)}
+.ti-tabla td{padding:12px 16px;border-top:1px solid var(--linea-2);vertical-align:top}
+.ti-tabla td:nth-child(2){font-weight:600;color:var(--tinta)}
+.ti-ok{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:12px;font-weight:700;white-space:nowrap}
+.ti-video{position:relative;aspect-ratio:16/9;border-radius:var(--r-l);overflow:hidden;background:#000}
+.ti-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ti-panel-oscuro{padding:28px;border-radius:var(--r-l);background:var(--flyer);color:#c7d2ea}
+.ti-panel-oscuro h4{margin:0 0 8px;color:#fff;font-size:22px;letter-spacing:-.02em}
+.ti-panel-oscuro b{color:var(--agua)}
+
+/* =====================================================================
+   6. MIS LICENCIAS Y GUÍA
+   ===================================================================== */
+.vista-simple{padding:clamp(48px,6vw,80px) 0 104px}
+.titulo-vista{margin:8px 0 0;font-size:clamp(40px,5.4vw,64px);line-height:1.04;font-weight:800;letter-spacing:-.045em}
+.bloqueado{display:flex;flex-direction:column;align-items:center;margin-top:40px;padding:52px 28px;border-radius:var(--r-l);background:var(--fondo-2);text-align:center}
+.bloqueado > svg{width:46px;height:46px;color:var(--gris)}
+.bloqueado h2{margin:18px 0 0;font-size:24px;letter-spacing:-.02em}
+.bloqueado p{max-width:460px;margin:8px 0 24px;color:var(--gris)}
+.cuenta-barra{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:40px;padding:14px 16px;border-radius:var(--r-m);background:var(--fondo-2)}
+.cuenta-barra__u{display:flex;align-items:center;gap:12px;min-width:0}
+.cuenta-barra__txt{min-width:0}
+.cuenta-barra__txt b{display:block;font-size:16px}
+.cuenta-barra__txt span{display:block;font-size:13px;color:var(--gris);overflow:hidden;text-overflow:ellipsis}
+.lista-licencias{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.licencia{display:flex;align-items:center;gap:18px;padding:20px;border-radius:var(--r-l);background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.licencia__icono{width:57px;height:57px;border-radius:14px;image-rendering:pixelated;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.licencia__icono--gen{display:grid;place-items:center;background:linear-gradient(135deg,#0b1d4d,#1d4ed8);color:var(--cian)}
+.licencia__icono--gen svg{width:28px;height:28px}
+.licencia__info{flex:1;min-width:0}
+.licencia__chips{display:flex;flex-wrap:wrap;gap:6px}
+.licencia h3{margin:8px 0 0;font-size:19px;line-height:1.25;letter-spacing:-.02em}
+.licencia p{margin:2px 0 0;font-size:14px;color:var(--gris)}
+.lista-estado{display:flex;align-items:center;justify-content:center;gap:10px;padding:36px;border-radius:var(--r-l);background:var(--fondo-2);color:var(--gris)}
+.lista-vacia{display:flex;flex-direction:column;align-items:center;padding:44px 24px;border-radius:var(--r-l);background:var(--fondo-2);text-align:center}
+.lista-vacia > svg{width:42px;height:42px;color:var(--gris)}
+.lista-vacia h3{margin:14px 0 0;font-size:21px;letter-spacing:-.02em}
+.lista-vacia p{max-width:440px;margin:8px 0 22px;color:var(--gris)}
+.guia-pasos{list-style:none;margin:44px 0 0;padding:0;counter-reset:guia;display:flex;flex-direction:column;gap:14px}
+.guia-pasos > li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:24px;border-radius:var(--r-l);background:var(--fondo-2)}
+.guia-pasos > li::before{counter-increment:guia;content:counter(guia);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--tinta);color:#fff;font-size:18px;font-weight:700}
+.guia-pasos h3{margin:9px 0 0;font-size:21px;letter-spacing:-.02em}
+.guia-pasos p{margin:6px 0 0;font-size:16px;line-height:1.5;color:var(--texto)}
+.guia-pasos .btn{margin-top:14px}
+.guia-calcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:18px}
+.guia-calc{padding:28px;border-radius:var(--r-l);background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.guia-calc h3{margin:14px 0 18px;font-size:22px;letter-spacing:-.02em}
+
+/* =====================================================================
+   7. PIE
+   ===================================================================== */
+.pie{padding:48px 0 36px;background:var(--fondo-2);font-size:13px;color:var(--gris)}
+.pie__cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px;padding-bottom:28px;border-bottom:1px solid var(--linea)}
+.pie__marca p{max-width:340px;margin:12px 0 0;line-height:1.5}
+.pie h4{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--tinta)}
+.pie ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pie a{color:#424245}
+.pie__legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:18px;font-size:12px}
+
+/* =====================================================================
+   8. VENTANAS (login, pago, visor de imágenes) Y AVISOS
+   ===================================================================== */
+.modal{position:fixed;inset:0;z-index:300;display:flex;padding:16px;overflow-y:auto}
+.modal__fondo{position:fixed;inset:0;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:aparecer .2s ease}
+.modal__caja{position:relative;width:100%;max-width:540px;margin:auto;padding:30px;border-radius:var(--r-xl);background:#fff;box-shadow:0 40px 100px rgba(0,0,0,.35);animation:sube .3s cubic-bezier(.2,.8,.2,1)}
+.modal__caja--s{max-width:430px}
+.modal__cerrar{position:absolute;top:14px;right:14px;z-index:2;width:32px;height:32px;border:0;border-radius:50%;display:grid;place-items:center;background:#e8e8ed;color:var(--gris);cursor:pointer}
+.modal__cerrar:hover{background:#dcdce1;color:var(--tinta)}
+.modal__cerrar svg{width:14px;height:14px}
+.modal__logo{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;margin:0 auto;background:linear-gradient(135deg,#0b1d4d,#1d4ed8);box-shadow:inset 0 0 0 1px rgba(34,211,238,.35),0 12px 30px rgba(29,78,216,.3)}
+.modal__logo svg{width:30px;height:30px}
+.modal__titulo{margin:16px 0 0;text-align:center;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.03em}
+.modal__sub{margin:8px 0 20px;text-align:center;font-size:15px;color:var(--gris)}
+.modal__ayuda{margin:16px 0 0;text-align:center;font-size:13px;color:var(--gris)}
+.modal__eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gris)}
+@keyframes aparecer{from{opacity:0}}
+@keyframes sube{from{opacity:0;transform:translateY(14px) scale(.985)}}
+.campo{display:block;margin-top:14px}
+.campo > span{display:block;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--texto)}
+.campo input{width:100%;height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--linea);background:#fff;font:inherit;font-size:16px;color:var(--tinta);transition:border-color .2s,box-shadow .2s}
+.campo input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px rgba(0,113,227,.15)}
+.campo__pass{position:relative}
+.campo__pass input{padding-right:50px}
+.ver-pass{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;border-radius:10px;display:grid;place-items:center;background:transparent;color:var(--gris);cursor:pointer}
+.ver-pass:hover{background:var(--fondo-2)}
+.ver-pass svg{width:20px;height:20px}
+.form-auth .btn--bloque{margin-top:22px}
+.mensaje{margin:16px 0 0;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.45}
+.mensaje--error{background:var(--error-bg);color:var(--error)}
+.mensaje--ok{background:var(--ok-bg);color:var(--ok)}
+.pago__cab{display:flex;align-items:center;gap:14px;padding-right:34px}
+.pago__icono{width:57px;height:57px;border-radius:14px;image-rendering:pixelated;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.pago__cab h2{margin:2px 0 0;font-size:22px;line-height:1.15;letter-spacing:-.025em}
+.pago__sub{margin:2px 0 0;font-size:14px;color:var(--gris)}
+.pago__monto{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--fondo-2)}
+.pago__monto span{font-size:14px;color:var(--gris)}
+.pago__monto b{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.pago__monto b.consultar{font-size:16px;font-weight:600}
+.pago__consultar{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--alerta-bg);color:var(--alerta);font-size:14px;line-height:1.4}
+.pago__pasos{list-style:none;display:flex;gap:10px;margin:18px 0 16px;padding:0;counter-reset:pp}
+.pago__pasos li{flex:1;display:flex;align-items:center;gap:7px;font-size:12px;line-height:1.25;font-weight:600;color:var(--gris)}
+.pago__pasos li::before{counter-increment:pp;content:counter(pp);width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e8e8ed;color:var(--tinta);font-size:11px}
+.pago__pasos li:first-child{color:var(--tinta)}
+.pago__pasos li:first-child::before{background:var(--azul);color:#fff}
+#btn-tab-yape.activo{background:var(--yape);color:#fff}
+#btn-tab-dale.activo{background:var(--dale);color:#fff}
+#btn-tab-paypal.activo{background:var(--paypal);color:#fff}
+.qr-box{display:grid;grid-template-columns:176px minmax(0,1fr);gap:18px;align-items:center;margin-top:14px;padding:18px;border-radius:var(--r-l);background:var(--fondo-2)}
+.qr-box__img{position:relative;width:176px;height:176px;padding:10px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.qr-box__img img{width:100%;height:100%;object-fit:contain}
+.qr-box__falta{display:none}
+.qr-faltante img{display:none}
+.qr-faltante .qr-box__falta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:100%;border:2px dashed var(--linea);border-radius:10px;text-align:center;font-size:12px;line-height:1.35;color:var(--gris)}
+.qr-faltante .qr-box__falta svg{width:26px;height:26px}
+.qr-box p{margin:0;font-size:14px;line-height:1.4;color:var(--texto)}
+.dato{display:flex;flex-direction:column;margin-top:10px}
+.dato span{font-size:12px;color:var(--gris)}
+.dato b{font-size:14px}
+.copiar{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:10px;padding:9px 12px;border:0;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);cursor:pointer;text-align:left}
+.copiar:hover{box-shadow:0 0 0 1px var(--azul)}
+.copiar__txt{display:flex;flex-direction:column;min-width:0}
+.copiar__txt small{font-size:12px;color:var(--gris)}
+.copiar b{font-family:var(--mono);font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copiar em{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:13px;font-weight:600;color:var(--azul-link);flex:none}
+.copiar em svg{width:15px;height:15px}
+.qr-box .btn--paypal{margin-top:10px;min-height:38px;font-size:14px}
+.pago__instruccion{margin:18px 0 12px;text-align:center;font-size:14px;line-height:1.45;color:var(--texto)}
+.pago__nota{margin:12px 0 0;text-align:center;font-size:13px;color:var(--gris)}
+.visor{position:fixed;inset:0;z-index:450;display:flex;align-items:center;justify-content:center;padding:28px;background:rgba(0,0,0,.88);cursor:zoom-out;animation:aparecer .2s ease}
+.visor img{max-width:min(100%,1100px);max-height:88vh;width:auto;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.visor img.ti-pixel{width:min(100%,960px);height:auto;max-width:none;object-fit:contain;image-rendering:pixelated}
+.visor .modal__cerrar{position:fixed;background:rgba(255,255,255,.15);color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));z-index:500;display:flex;align-items:center;gap:10px;max-width:min(92vw,460px);padding:12px 18px 12px 12px;border-radius:16px;background:rgba(29,29,31,.95);color:#fff;font-size:15px;font-weight:500;line-height:1.35;box-shadow:0 20px 50px rgba(0,0,0,.3);transform:translateX(-50%);animation:toast .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes toast{from{opacity:0;transform:translate(-50%,16px)}}
+.toast__ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none}
+.toast__ico svg{width:14px;height:14px}
+.toast--ok .toast__ico{background:#30d158;color:#04260f}
+.toast--error .toast__ico{background:#ff453a;color:#fff}
+
+/* =====================================================================
+   9. CELULAR Y TABLET
+   ===================================================================== */
+@media (max-width:960px){
+  .articulo-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .lateral{position:static}
+  body.en-entrada .barra-compra{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.9);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(0,0,0,.08)}
+  .barra-compra .precio b{font-size:20px}
+  body.en-entrada .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+  body.en-entrada .pie{padding-bottom:120px}
+}
+@media (max-width:900px){
+  .hero__in{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hero__visual{width:100%;max-width:560px;margin:0 auto;height:clamp(360px,80vw,480px)}
+}
+@media (max-width:820px){
+  .nav__links{display:none;position:absolute;left:0;right:0;top:var(--nav-h);flex-direction:column;align-items:stretch;gap:0;margin:0;padding:8px 14px 16px;background:rgba(255,255,255,.98);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid rgba(0,0,0,.08);box-shadow:0 24px 40px rgba(0,0,0,.08)}
+  .nav.abierto .nav__links{display:flex}
+  .nav__links a{padding:14px 10px;border-radius:12px;font-size:17px}
+  .nav__der{margin-left:auto}
+  .nav__hamb{display:grid}
+  .usuario__nombre,.usuario__btn > svg{display:none}
+  .usuario__btn{padding:0 4px}
+  .pie__cols{grid-template-columns:1fr 1fr}
+  .pie__marca{grid-column:1/-1}
+}
+@media (max-width:600px){
+  .contenedor{padding-left:18px;padding-right:18px}
+  .hero__chip{display:none}
+  .hero__calc{height:94%}
+  .hero__calc--1{left:4%}
+  .hero__calc--2{right:2%}
+  .seccion__cab .segmentos{width:100%}
+  .seccion__cab .segmento{flex:1;justify-content:center;padding:8px 10px}
+  .grid-apps{grid-template-columns:minmax(0,1fr)}
+  .modal{padding:10px}
+  .modal__caja{padding:24px 20px;border-radius:24px}
+  .qr-box{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  .qr-box__datos{width:100%}
+  .pago__pasos{flex-direction:column;gap:8px}
+  .licencia{flex-wrap:wrap}
+  .licencia .btn{width:100%}
+  .cuenta-barra{flex-wrap:wrap}
+  .guia-pasos > li{grid-template-columns:minmax(0,1fr);gap:12px}
+  .ti-tabla{font-size:14px}
+  .ti-tabla th,.ti-tabla td{padding:10px 12px}
+  .btn-nav{padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     NAVEGACIÓN
+     ===================================================================== -->
+<header class="nav" id="nav">
+  <div class="contenedor nav__in">
+    <a class="marca" href="#/" aria-label="Torres & Ingeniería, inicio">
+      <span class="marca__logo"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="5" rx="1" fill="#22d3ee"/><path d="M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01" stroke="#fff" stroke-width="2.2"/></svg></span>
+      <span>Torres <span class="amp">&amp;</span> Ingeniería</span>
+    </a>
+    <nav class="nav__links" id="nav-links" aria-label="Principal">
+      <a href="#/apps" data-nav="inicio">Apps</a>
+      <a href="#/licencias" data-nav="licencias">Mis licencias</a>
+      <a href="#/instalar" data-nav="guia">Cómo instalar</a>
+      <a href="#/contacto" data-nav="contacto">Contacto</a>
+    </nav>
+    <div class="nav__der">
+      <button type="button" class="btn btn--azul btn-nav btn--s" id="btn-abrir-login">Iniciar sesión</button>
+      <div class="usuario hidden" id="user-badge-nav">
+        <button type="button" class="usuario__btn" id="usuario-btn" aria-haspopup="true" aria-expanded="false">
+          <span class="avatar" id="nav-avatar">?</span><span class="usuario__nombre" id="nav-username"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="usuario__menu" id="usuario-menu">
+          <div class="usuario__info"><b id="menu-username"></b><span id="menu-email"></span></div>
+          <a href="#/licencias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3"/><path d="M16 7l3 3"/><path d="M18 5l2 2"/></svg>Mis licencias</a>
+          <button type="button" id="btn-cerrar-sesion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5"/><path d="M5 12h11"/></svg>Cerrar sesión</button>
+        </div>
+      </div>
+      <button type="button" class="nav__hamb" id="nav-hamb" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- =====================================================================
+     VISTA 1 · PORTADA
+     ===================================================================== -->
+<section id="vista-inicio">
+
+  <!-- Héroe con el fondo del flyer -->
+  <div class="hero">
+    <div class="contenedor hero__in">
+      <div>
+        <div class="hero__eyebrow aparece">HP PRIME · HP 50g</div>
+        <h1 class="hero__titulo aparece aparece--2">Ingeniería que cabe en tu calculadora.</h1>
+        <p class="hero__sub aparece aparece--3">Apps de ingeniería civil con normativa peruana y AASHTO. Modela, calcula y revisa resultados en la misma calculadora que llevas a clase y a la obra.</p>
+        <div class="hero__cta aparece aparece--4">
+          <a class="btn btn--azul btn--grande" href="#/apps">Ver las apps</a>
+          <a class="enlace-flecha enlace-flecha--claro" href="#/instalar">Cómo funciona la licencia ›</a>
+        </div>
+        <ul class="hero__datos aparece aparece--4">
+          <li><b id="dato-apps">0</b><span>apps publicadas</span></li>
+          <li><b>Demo</b><span>gratis para probar</span></li>
+          <li><b>Serial</b><span>una licencia por calculadora</span></li>
+        </ul>
+      </div>
+      <!-- Calculadoras del héroe: cambia estas imágenes si quieres mostrar otras apps -->
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__halo"></div>
+        <img class="hero__calc hero__calc--1" src="img/apps/albanileria/calculadora.webp" alt="" width="375" height="794">
+        <img class="hero__calc hero__calc--2" src="img/apps/pavimentos/calculadora.webp" alt="" width="379" height="815">
+        <div id="hero-chips"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Catálogo (se llena desde apps.js) -->
+  <div class="seccion seccion--gris" id="apps">
+    <div class="contenedor">
+      <div class="seccion__cab">
+        <div>
+          <h2 class="titulo-seccion">Elige tu app.</h2>
+          <p class="sub-seccion">Abre cualquier publicación para ver sus funciones, descargar la demo o comprar tu licencia.</p>
+        </div>
+        <div class="segmentos" role="group" aria-label="Filtrar por calculadora">
+          <button type="button" class="segmento activo" data-filtro="Todas" aria-pressed="true">Todas <span class="cuenta"></span></button>
+          <button type="button" class="segmento" data-filtro="HP Prime" aria-pressed="false">HP Prime <span class="cuenta"></span></button>
+          <button type="button" class="segmento" data-filtro="HP 50g" aria-pressed="false">HP 50g <span class="cuenta"></span></button>
+          <button type="button" class="segmento" data-filtro="Excel" aria-pressed="false">Ecxel <span class="cuenta"></span></button>		  
+        </div>
+      </div>
+      <div id="grid-apps" class="grid-apps"></div>
+      <p id="grid-vacio" class="vacio hidden">Aún no hay apps publicadas para esta calculadora.</p>
+      <noscript><p class="vacio">Activa JavaScript para ver el catálogo de apps.</p></noscript>
+    </div>
+  </div>
+
+  <!-- Cómo funciona -->
+  <div class="seccion">
+    <div class="contenedor">
+      <h2 class="titulo-seccion">Pruébala gratis.<br>Actívala con tu serial.</h2>
+      <p class="sub-seccion">Cada licencia queda ligada al número de serie de una calculadora.</p>
+      <ol class="pasos-grid">
+        <li><span class="num">1</span><h3>Crea tu cuenta</h3><p>Con un nombre de usuario y tu correo. Es gratis y te da acceso a las demos.</p></li>
+        <li><span class="num">2</span><h3>Prueba la demo</h3><p>Se ve igual que la app final y trae un ejemplo resuelto para recorrer.</p></li>
+        <li><span class="num">3</span><h3>Paga y envía tu serial</h3><p>Con Yape, Plin, Dale o PayPal. Luego envía el comprobante y el SERIAL de tu calculadora por WhatsApp.</p></li>
+        <li><span class="num">4</span><h3>Descarga tu app</h3><p>Aparece en Mis licencias, junto con sus futuras actualizaciones.</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- Contacto (estilo flyer) -->
+  <div class="banda" id="contacto">
+    <div class="contenedor banda__in">
+      <span class="etiqueta-naranja"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3"/><path d="M16 7l3 3"/><path d="M18 5l2 2"/></svg>RESERVA TU LICENCIA</span>
+      <h2>¿Dudas antes de comprar?</h2>
+      <p>Escríbeme con el nombre de la app y el modelo de tu calculadora. Te respondo por WhatsApp o por correo.</p>
+      <div class="banda__cta">
+        <a class="btn btn--wa btn--grande" id="contacto-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg><span>WhatsApp <span id="contacto-wa-num"></span></span></a>
+        <a class="btn btn--claro btn--grande" id="contacto-mail" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span>Correo</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     VISTA 2 · ENTRADA INDIVIDUAL (estilo Blogspot / documentación)
+     ===================================================================== -->
+<section id="vista-entrada" class="vista-entrada hidden">
+  <div class="contenedor">
+    <nav class="migas" aria-label="Ruta">
+      <a href="#/apps">Apps</a>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      <span id="migas-calc"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      <span id="migas-titulo"></span>
+    </nav>
+
+    <div class="articulo-grid">
+      <!-- Columna izquierda: el artículo -->
+      <article>
+        <header>
+          <div class="articulo__marca">
+            <img id="art-icono" class="articulo__icono" src="data:," alt="">
+            <div>
+              <div class="articulo__etq"><span id="art-etiqueta"></span><span id="art-calc" class="chip chip--calc"></span></div>
+              <h1 id="art-titulo" class="articulo__titulo"></h1>
+            </div>
+          </div>
+          <p id="art-eslogan" class="articulo__eslogan"></p>
+          <div id="art-meta" class="articulo__meta"></div>
+        </header>
+        <figure id="art-portada" class="articulo__portada"><img id="art-imagen" src="data:," alt=""></figure>
+        <div id="art-contenido" class="art-contenido"></div>
+        <div class="compartir">
+          <span>¿Te sirve? Compártela.</span>
+          <button type="button" class="btn btn--gris btn--s" id="btn-copiar-enlace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>Copiar enlace</button>
+          <a class="btn btn--wa btn--s" id="link-compartir-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- Columna derecha: tarjeta fija de precio, demo y compra -->
+      <aside class="lateral" aria-label="Licencia">
+        <div class="lateral__tarjeta">
+          <div class="lateral__cab">
+            <img id="lat-icono" src="data:," alt="">
+            <div><b id="lat-titulo"></b><span id="lat-sub"></span></div>
+          </div>
+          <span class="lateral__etq">Licencia individual</span>
+          <div id="art-precio" class="lateral__precio"></div>
+          <div class="lateral__acciones">
+            <button type="button" id="art-btn-comprar" class="btn btn--azul btn--bloque btn--grande">Comprar licencia</button>
+            <button type="button" id="art-btn-demo" class="btn btn--gris btn--bloque">Descargar DEMO gratis</button>
+          </div>
+          <p id="lat-aviso-sesion" class="lateral__nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span>Inicia sesión para descargar la demo o comprar. Crear tu cuenta es gratis.</span></p>
+          <ul class="lateral__lista">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Vinculada al <b>SERIAL</b> de tu calculadora.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Actualizaciones futuras en <b>Mis licencias</b>.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Soporte directo por WhatsApp.</span></li>
+          </ul>
+          <dl class="ficha">
+            <dt>Calculadora</dt><dd id="ficha-calc"></dd>
+            <dt>Versión</dt><dd id="ficha-version"></dd>
+            <dt>Normativa</dt><dd id="ficha-norma"></dd>
+            <dt>Publicado</dt><dd id="ficha-fecha"></dd>
+          </dl>
+        </div>
+        <a class="lateral__ayuda" id="lat-wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>¿Dudas? Escríbeme por WhatsApp ›</a>
+      </aside>
+    </div>
+
+    <div class="otras" id="otras">
+      <h2 class="titulo-seccion titulo-seccion--s">Otras apps</h2>
+      <div id="otras-apps" class="grid-apps"></div>
+    </div>
+  </div>
+
+  <!-- Barra de compra fija (solo celular) -->
+  <div class="barra-compra" id="barra-compra">
+    <div class="precio"><span>Licencia</span><b id="barra-precio"></b></div>
+    <button type="button" class="btn btn--azul" id="barra-btn-comprar">Comprar licencia</button>
+  </div>
+</section>
+
+<!-- =====================================================================
+     VISTA 3 · MIS LICENCIAS
+     ===================================================================== -->
+<section id="vista-licencias" class="vista-simple hidden">
+  <div class="contenedor contenedor--estrecho">
+    <span class="eyebrow">Tu cuenta</span>
+    <h1 class="titulo-vista">Mis licencias.</h1>
+    <p class="sub-seccion">Tus programas completos, vinculados al SERIAL de tu calculadora. Cuando publique una actualización, la descargas desde aquí.</p>
+
+    <div id="licencias-bloqueado" class="bloqueado">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+      <h2>Inicia sesión para ver tus licencias</h2>
+      <p>Entra con tu nombre de usuario o tu correo para acceder a tus descargas privadas y actualizaciones.</p>
+      <button type="button" class="btn btn--azul btn--grande" data-abrir-login>Iniciar sesión o crear cuenta</button>
+    </div>
+
+    <div id="licencias-panel" class="hidden">
+      <div class="cuenta-barra">
+        <div class="cuenta-barra__u"><span class="avatar avatar--g" id="lic-avatar">?</span><div class="cuenta-barra__txt"><b id="lic-username"></b><span id="lic-email"></span></div></div>
+        <button type="button" class="btn btn--gris btn--s" id="btn-actualizar-lic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Actualizar</button>
+      </div>
+      <div id="lista-comprados" class="lista-licencias"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     VISTA 4 · GUÍA DE COMPRA E INSTALACIÓN
+     ===================================================================== -->
+<section id="vista-guia" class="vista-simple hidden">
+  <div class="contenedor contenedor--estrecho">
+    <span class="eyebrow">Guía</span>
+    <h1 class="titulo-vista">Compra, activa e instala.</h1>
+    <p class="sub-seccion">De la cuenta gratuita a la app funcionando en tu calculadora, en cinco pasos.</p>
+    <ol class="guia-pasos">
+      <li><div><h3>Crea tu cuenta gratis</h3><p>Con un nombre de usuario (ID) y tu correo. Con ella descargas las demos y recibes tus licencias.</p><button type="button" class="btn btn--gris btn--s" data-abrir-registro>Crear cuenta</button></div></li>
+      <li><div><h3>Ubica el SERIAL de tu calculadora</h3>
+        <p><b>HP Prime:</b> tecla <kbd>Help</kbd> › <b>Árbol</b> (Tree) › <b>Acerca de HP Prime</b>. También: si abres una app completa en una calculadora no autorizada, el aviso te muestra su serial.</p>
+        <p><b>HP 50g:</b> el número de serie impreso en la etiqueta de tu calculadora.</p></div></li>
+      <li><div><h3>Paga y solicita la activación</h3><p>Toca <b>Comprar licencia</b>, paga con el QR de Yape, Plin, Dale o PayPal y luego toca <b>Activación de Licencias Personalizadas</b> para enviarme por WhatsApp tu comprobante y tu SERIAL.</p></div></li>
+      <li><div><h3>Descarga desde Mis licencias</h3><p>Cuando active tu licencia, el programa preparado para tu calculadora aparece en <a href="#/licencias">Mis licencias</a>. Ahí también descargas sus actualizaciones.</p></div></li>
+      <li><div><h3>Instálala</h3><p>Sigue los pasos de tu calculadora:</p></div></li>
+    </ol>
+    <div class="guia-calcs">
+      <div class="guia-calc">
+        <span class="chip chip--calc" data-calc="HP Prime">HP Prime</span>
+        <h3>Con el Connectivity Kit</h3>
+        <ol class="ti-pasos">
+          <li><b>Instala el HP Prime Connectivity Kit</b> en tu PC. Es gratuito y también funciona con el emulador HP Prime Virtual Calculator.</li>
+          <li><b>Descomprime el .zip.</b> Dentro está la carpeta <code>.hpappdir</code> de la app.</li>
+          <li><b>Arrastra la carpeta .hpappdir</b> completa y sin renombrarla a «Biblioteca de aplicaciones». Ábrela con la tecla <kbd>Apps</kbd>.</li>
+        </ol>
+      </div>
+      <div class="guia-calc">
+        <span class="chip chip--calc" data-calc="HP 50g">HP 50g</span>
+        <h3>Con el Connectivity Kit o la SD</h3>
+        <ol class="ti-pasos">
+          <li><b>Connectivity Kit (recomendado):</b> conecta la HP 50g por USB y envía el archivo del programa. Aparece como directorio en HOME.</li>
+          <li><b>Tarjeta SD:</b> copia el archivo a la SD y en la calculadora usa <code>:3:"ARCHIVO.TXT" RCL</code> y luego <code>'NOMBRE' STO</code>. Si llega como texto, usa el Connectivity Kit.</li>
+          <li><b>Úsalo:</b> entra al directorio del programa y sigue su menú (en CBR, tecla <kbd>INICIO</kbd>).</li>
+        </ol>
+      </div>
+    </div>
+    <div class="ti-aviso ti-aviso--info" style="margin-top:24px">¿Problemas para instalar? <a id="guia-wa" href="#" target="_blank" rel="noopener">Escríbeme por WhatsApp</a> con una foto de la pantalla.</div>
+  </div>
+</section>
+
+</main>
+
+<!-- =====================================================================
+     PIE
+     ===================================================================== -->
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__cols">
+      <div class="pie__marca">
+        <a class="marca" href="#/"><span class="marca__logo"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="5" rx="1" fill="#22d3ee"/><path d="M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01" stroke="#fff" stroke-width="2.2"/></svg></span><span>Torres <span class="amp">&amp;</span> Ingeniería</span></a>
+        <p>Apps de ingeniería civil para las calculadoras HP Prime y HP 50g. By: Axel A. Torres C.</p>
+      </div>
+      <div><h4>Apps</h4><ul id="pie-apps"></ul></div>
+      <div><h4>Soporte</h4><ul>
+        <li><a href="#/licencias">Mis licencias</a></li>
+        <li><a href="#/instalar">Cómo instalar</a></li>
+        <li><a id="pie-wa" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a id="pie-mail" href="#">Correo</a></li>
+      </ul></div>
+    </div>
+    <div class="pie__legal">
+      <span>© <span id="pie-anio">2026</span> Torres &amp; Ingeniería · Axel A. Torres C.</span>
+      <span>HP Prime y HP 50g son marcas de HP Inc. Este sitio es independiente y no está afiliado a HP.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- =====================================================================
+     VENTANA 1 · INICIAR SESIÓN / CREAR CUENTA
+     ===================================================================== -->
+<div id="modal-auth" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="auth-titulo">
+  <div class="modal__fondo" data-cerrar></div>
+  <div class="modal__caja modal__caja--s">
+    <button type="button" class="modal__cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="modal__logo"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="5" rx="1" fill="#22d3ee"/><path d="M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01" stroke="#fff" stroke-width="2.2"/></svg></div>
+    <h2 id="auth-titulo" class="modal__titulo">Inicia sesión</h2>
+    <p id="modal-subtitulo" class="modal__sub">Necesitas iniciar sesión o registrarte para continuar.</p>
+
+    <div class="segmentos segmentos--bloque" role="tablist" aria-label="Tipo de acceso">
+      <button type="button" id="tab-login" class="segmento activo" role="tab" aria-selected="true">Iniciar sesión</button>
+      <button type="button" id="tab-register" class="segmento" role="tab" aria-selected="false">Crear cuenta</button>
+    </div>
+
+    <div id="auth-mensaje" class="mensaje hidden" role="alert"></div>
+
+    <form id="form-login" class="form-auth" novalidate>
+      <label class="campo"><span>Nombre de usuario o correo</span>
+        <input type="text" id="login-identificador" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Ej: axel123 o correo@gmail.com"></label>
+      <label class="campo"><span>Contraseña</span>
+        <span class="campo__pass"><input type="password" id="login-password" required autocomplete="current-password" placeholder="Tu contraseña"><button type="button" class="ver-pass" aria-label="Mostrar contraseña"></button></span></label>
+      <button type="submit" class="btn btn--azul btn--bloque btn--grande" id="btn-login">Ingresar</button>
+      <p class="modal__ayuda">¿Olvidaste tu contraseña? <a id="link-olvido" href="#" target="_blank" rel="noopener">Escríbeme por WhatsApp</a></p>
+    </form>
+
+    <form id="form-register" class="form-auth hidden" novalidate>
+      <label class="campo"><span>Nombre de usuario (ID único)</span>
+        <input type="text" id="reg-username" required pattern="[A-Za-z0-9_.\-]{3,25}" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Sin espacios, ej: IngCarlos26"></label>
+      <label class="campo"><span>Correo de contacto</span>
+        <input type="email" id="reg-email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="correo@ejemplo.com"></label>
+      <label class="campo"><span>Contraseña</span>
+        <span class="campo__pass"><input type="password" id="reg-password" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres"><button type="button" class="ver-pass" aria-label="Mostrar contraseña"></button></span></label>
+      <button type="submit" class="btn btn--azul btn--bloque btn--grande" id="btn-registro">Crear cuenta gratuita</button>
+      <p class="modal__ayuda">Con tu cuenta descargas las demos y recibes tus licencias.</p>
+    </form>
+  </div>
+</div>
+
+<!-- =====================================================================
+     VENTANA 2 · PAGO CON QR (YAPE / PLIN, DALE, PAYPAL) + ACTIVACIÓN
+     ===================================================================== -->
+<div id="modal-pago" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pago-titulo">
+  <div class="modal__fondo" data-cerrar></div>
+  <div class="modal__caja">
+    <button type="button" class="modal__cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="pago__cab">
+      <img id="pago-icono" class="pago__icono" src="data:," alt="">
+      <div>
+        <span class="modal__eyebrow">Adquirir licencia</span>
+        <h2 id="pago-titulo"></h2>
+        <p id="pago-programa-titulo" class="pago__sub"></p>
+      </div>
+    </div>
+    <div class="pago__monto"><span>Monto</span><b id="pago-precio"></b></div>
+    <p id="pago-consultar" class="pago__consultar hidden">Antes de pagar, <a id="link-consultar-precio" href="#" target="_blank" rel="noopener">consúltame el precio por WhatsApp</a>.</p>
+
+    <ol class="pago__pasos" aria-label="Pasos">
+      <li>Paga con el QR</li>
+      <li>Envía comprobante y SERIAL</li>
+      <li>Recibe tu licencia</li>
+    </ol>
+
+    <div class="segmentos segmentos--bloque" role="tablist" aria-label="Medio de pago">
+      <button type="button" id="btn-tab-yape" class="segmento activo" role="tab" aria-selected="true" data-metodo="yape">Yape / Plin</button>
+      <button type="button" id="btn-tab-dale" class="segmento" role="tab" aria-selected="false" data-metodo="dale">Dale</button>
+      <button type="button" id="btn-tab-paypal" class="segmento" role="tab" aria-selected="false" data-metodo="paypal">PayPal</button>
+    </div>
+
+    <div id="pago-panel-yape" class="qr-box">
+      <div class="qr-box__img"><img id="img-qr-yape" alt="Código QR de Yape"><span class="qr-box__falta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>QR no disponible.<br>Usa el número.</span></div>
+      <div class="qr-box__datos">
+        <p>Escanea el QR desde tu app <b>Yape</b> o <b>Plin</b>.</p>
+        <div class="dato"><span>Titular</span><b data-titular></b></div>
+        <button type="button" class="copiar" data-copiar="yape"><span class="copiar__txt"><small>Número</small><b id="txt-num-yape"></b></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copiar</em></button>
+      </div>
+    </div>
+
+    <div id="pago-panel-dale" class="qr-box hidden">
+      <div class="qr-box__img"><img id="img-qr-dale" alt="Código QR de Dale"><span class="qr-box__falta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>QR no disponible.<br>Usa el número.</span></div>
+      <div class="qr-box__datos">
+        <p>Escanea el QR o transfiere con <b>Dale</b>.</p>
+        <div class="dato"><span>Titular</span><b data-titular></b></div>
+        <button type="button" class="copiar" data-copiar="dale"><span class="copiar__txt"><small>Número</small><b id="txt-num-dale"></b></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copiar</em></button>
+      </div>
+    </div>
+
+    <div id="pago-panel-paypal" class="qr-box hidden">
+      <div class="qr-box__img"><img id="img-qr-paypal" alt="Código QR de PayPal"><span class="qr-box__falta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>QR no disponible.<br>Usa el correo.</span></div>
+      <div class="qr-box__datos">
+        <p>Pagos internacionales con <b>PayPal</b>.</p>
+        <button type="button" class="copiar" data-copiar="paypal"><span class="copiar__txt"><small>Cuenta PayPal</small><b id="txt-correo-paypal"></b></span><em><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copiar</em></button>
+        <a id="link-paypal-directo" href="#" target="_blank" rel="noopener" class="btn btn--paypal btn--bloque">Pagar directo en PayPal.me</a>
+      </div>
+    </div>
+
+    <p class="pago__instruccion">Cuando hayas pagado, toca el botón verde y envíame tu comprobante y el <b>SERIAL</b> de tu calculadora.</p>
+    <a id="btn-activacion-wa" href="#" target="_blank" rel="noopener" class="btn btn--wa btn--bloque btn--grande"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Activación de Licencias Personalizadas</a>
+    <p class="pago__nota">Activo tu licencia y aparece en <a href="#/licencias" data-cerrar-pago>Mis licencias</a>.</p>
+  </div>
+</div>
+
+<!-- Visor de imágenes (toca una captura del artículo) -->
+<div id="visor" class="visor hidden" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <button type="button" class="modal__cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <img id="visor-img" src="data:," alt="">
+</div>
+
+<!-- Avisos -->
+<div id="mensaje-alerta" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Archivo donde gestionas tus entradas -->
+<script src="apps.js"></script>
+<script>
+/* =====================================================================
+   CONFIGURACIÓN DE SUPABASE Y PAGOS (cambia aquí tus datos)
+   ===================================================================== */
+const SUPABASE_URL = 'https://lpotnybqyobqxqujivta.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_xCuGIrUfpsf8Ay79V_1WNA_yFFDfHKd';
+const WHATSAPP_NUMERO = '51920701686';
+const CORREO_SOPORTE = 'axelchuctayatorres@gmail.com';
+const TITULAR_CUENTAS = 'Axel Ascencio Torres Chuctaya';
+
+// Imágenes QR: súbelas a img/pagos/ con estos nombres
+const QR_YAPE_IMG = 'img/pagos/qr-yape.png';
+const NUMERO_YAPE = '920701686';
+const QR_DALE_IMG = 'img/pagos/qr-dale.png';
+const NUMERO_DALE = '920701686';
+const QR_PAYPAL_IMG = 'img/pagos/qr-paypal.png';
+const CORREO_PAYPAL = 'axelchuctayatorres1@gmail.com';
+const ENLACE_PAYPAL_ME = 'https://www.paypal.com/paypalme/sraxeltorres'; // ← cambia «tuusuario». Mientras diga tuusuario, el botón no se muestra.
+
+// Storage de Supabase (buckets privados con enlaces firmados de 60 s)
+const BUCKET_DEMOS = 'programas-demo';
+const BUCKET_PRIVADO = 'programas-privados';
+const SEGUNDOS_ENLACE = 60;
+/* ===================================================================== */
+
+let supabaseClient = null;
+try {
+  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+} catch (e) {
+  console.error('No se pudo iniciar Supabase:', e);
+}
+
+const APPS = (typeof ENTRADAS_APPS !== 'undefined' && Array.isArray(ENTRADAS_APPS)) ? ENTRADAS_APPS : [];
+const TITULO_BASE = 'Torres & Ingeniería · Apps para HP Prime y HP 50g';
+let perfilActual = null;
+let filtroActual = 'Todas';
+let accionPendiente = null;   // lo que el visitante quería hacer antes de iniciar sesión
+let appActual = null;         // entrada abierta
+let vistaActual = null;
+let scrollInicio = 0;
+let authListo = false;
+let cargaUsuario = null;
+
+const ICO = {
+  candado: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>',
+  descargar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg>',
+  carrito: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>',
+  reloj: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 6.5v7"/><path d="M12 17.5h.01"/></svg>',
+  ojo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  ojoNo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M10.6 5.6A9.7 9.7 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.8M6.6 6.6C4 8.4 2.5 12 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4.4-1.1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>',
+  caja: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5"/><path d="M12 12v9"/></svg>',
+  calc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><rect x="8" y="5.5" width="8" height="5" rx="1"/><path d="M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17.5h.01M12 17.5h.01M15.5 17.5h.01" stroke-width="2.4"/></svg>'
+};
+
+/* =====================================================================
+   UTILIDADES
+   ===================================================================== */
+const $ = (id) => document.getElementById(id);
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function normalizar(s) {
+  return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+function textoPrecio(app) { return (app && app.precio) ? app.precio : 'Precio a consultar'; }
+function enlaceWA(texto) { return 'https://wa.me/' + WHATSAPP_NUMERO + (texto ? '?text=' + encodeURIComponent(texto) : ''); }
+function telefonoBonito() {
+  const n = WHATSAPP_NUMERO.replace(/^51/, '');
+  return '+51 ' + n.replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3');
+}
+function saltarA(y) {
+  const h = document.documentElement, antes = h.style.scrollBehavior;
+  h.style.scrollBehavior = 'auto';
+  window.scrollTo(0, y);
+  h.style.scrollBehavior = antes;
+}
+function traducirError(msg) {
+  const m = String(msg || '');
+  if (/object not found|not.?found/i.test(m)) return 'el archivo aún no está subido.';
+  if (/already registered|already been registered|already exists/i.test(m)) return 'ese correo ya está registrado.';
+  if (/password should be at least|password.*characters/i.test(m)) return 'la contraseña debe tener al menos 6 caracteres.';
+  if (/invalid email|unable to validate email|email address .* is invalid/i.test(m)) return 'el correo no es válido.';
+  if (/rate limit|security purposes|too many/i.test(m)) return 'demasiados intentos. Espera un momento e inténtalo de nuevo.';
+  if (/failed to fetch|networkerror|network request failed|load failed/i.test(m)) return 'no hay conexión con el servidor.';
+  return m;
+}
+
+let temporizadorAlerta = null;
+function mostrarAlerta(texto, esExito = false) {
+  const el = $('mensaje-alerta');
+  el.className = 'toast ' + (esExito ? 'toast--ok' : 'toast--error');
+  el.innerHTML = '<span class="toast__ico">' + (esExito ? ICO.check : ICO.error) + '</span><span></span>';
+  el.lastElementChild.textContent = texto;
+  clearTimeout(temporizadorAlerta);
+  temporizadorAlerta = setTimeout(() => el.classList.add('hidden'), 5000);
+}
+
+async function copiarTexto(texto) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(texto);
+    } else {
+      const t = document.createElement('textarea');
+      t.value = texto; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove();
+    }
+    mostrarAlerta('Copiado: ' + texto, true);
+  } catch (e) {
+    mostrarAlerta('No se pudo copiar. Mantén presionado el texto para copiarlo.');
+  }
+}
+
+function ponerCargando(boton, activo, texto) {
+  if (!boton) return;
+  if (activo) {
+    if (boton.dataset.html === undefined) boton.dataset.html = boton.innerHTML;
+    boton.disabled = true;
+    boton.classList.add('cargando');
+    boton.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>' + esc(texto || 'Un momento…') + '</span>';
+  } else if (boton.dataset.html !== undefined) {
+    boton.innerHTML = boton.dataset.html;
+    delete boton.dataset.html;
+    boton.disabled = false;
+    boton.classList.remove('cargando');
+  }
+}
+
+/* =====================================================================
+   NAVEGACIÓN ENTRE VISTAS (#/ · #/app/<id> · #/licencias · #/instalar)
+   ===================================================================== */
+function leerRuta() {
+  let h = location.hash || '';
+  try { h = decodeURIComponent(h); } catch (e) { /* enlace mal formado */ }
+  if (h.indexOf('#/app/') === 0) return { vista: 'entrada', id: h.slice(6) };
+  if (h === '#/licencias') return { vista: 'licencias' };
+  if (h === '#/instalar' || h === '#/guia') return { vista: 'guia' };
+  if (h === '#/apps') return { vista: 'inicio', ancla: 'apps' };
+  if (h === '#/contacto') return { vista: 'inicio', ancla: 'contacto' };
+  return { vista: 'inicio' };
+}
+
+function aplicarRuta() {
+  cerrarMenus();
+  const r = leerRuta();
+  if (r.vista === 'entrada') {
+    const app = APPS.find(a => a.id === r.id);
+    if (app) return mostrarEntrada(app);
+    mostrarAlerta('No encontramos esa publicación.');
+    history.replaceState(null, '', '#/apps');
+    return cambiarVista('inicio', 'apps');
+  }
+  cambiarVista(r.vista, r.ancla);
+  if (r.vista === 'licencias') revisarAccesoLicencias();
+}
+
+function cambiarVista(vista, ancla = null) {
+  const previa = vistaActual;
+  if (previa === 'inicio' && vista !== 'inicio') scrollInicio = window.scrollY;
+  ['inicio', 'entrada', 'licencias', 'guia'].forEach(v => {
+    $('vista-' + v).classList.toggle('hidden', v !== vista);
+  });
+  document.querySelectorAll('[data-nav]').forEach(a => {
+    const activo = a.dataset.nav === vista || (vista === 'entrada' && a.dataset.nav === 'inicio');
+    a.classList.toggle('activo', activo);
+  });
+  document.body.classList.toggle('en-entrada', vista === 'entrada');
+  vistaActual = vista;
+  if (vista !== 'entrada') {
+    document.title = { inicio: TITULO_BASE, licencias: 'Mis licencias · Torres & Ingeniería', guia: 'Cómo comprar e instalar · Torres & Ingeniería' }[vista];
+  }
+  if (ancla) {
+    const destino = $(ancla);
+    if (destino) {
+      const ir = () => {
+        const y = destino.getBoundingClientRect().top + window.scrollY - $('nav').offsetHeight;
+        if (previa === vista) window.scrollTo({ top: y, behavior: 'smooth' }); else saltarA(y);
+      };
+      if (previa === vista) ir(); else requestAnimationFrame(ir);
+    }
+  } else if (vista === 'inicio' && previa === 'entrada') {
+    saltarA(scrollInicio);
+  } else if (previa !== vista || vista === 'entrada') {
+    saltarA(0);
+  }
+}
+
+// Compatibilidad con el código anterior
+function abrirEntrada(appId) { location.hash = '#/app/' + encodeURIComponent(appId); }
+
+/* =====================================================================
+   PORTADA · tarjetas desde apps.js
+   ===================================================================== */
+function filtrarApps(categoria) {
+  filtroActual = categoria;
+  document.querySelectorAll('[data-filtro]').forEach(b => {
+    const activo = b.dataset.filtro === categoria;
+    b.classList.toggle('activo', activo);
+    b.setAttribute('aria-pressed', activo ? 'true' : 'false');
+  });
+  renderizarPortada();
+}
+
+function contarFiltros() {
+  document.querySelectorAll('[data-filtro]').forEach(b => {
+    const f = b.dataset.filtro;
+    const n = f === 'Todas' ? APPS.length : APPS.filter(a => a.calculadora === f).length;
+    const c = b.querySelector('.cuenta');
+    if (c) c.textContent = n;
+  });
+}
+
+function renderizarPortada() {
+  const contenedor = $('grid-apps');
+  const lista = filtroActual === 'Todas' ? APPS : APPS.filter(a => a.calculadora === filtroActual);
+  contenedor.innerHTML = '';
+  lista.forEach(app => contenedor.appendChild(crearTarjeta(app)));
+  $('grid-vacio').classList.toggle('hidden', lista.length > 0);
+}
+
+function crearTarjeta(app) {
+  const sesion = !!perfilActual;
+  const href = '#/app/' + encodeURIComponent(app.id);
+  const el = document.createElement('article');
+  el.className = 'tarjeta';
+  el.innerHTML =
+    '<a class="tarjeta__portada" href="' + href + '" tabindex="-1" aria-hidden="true">' +
+      (app.imagen_portada ? '<img src="' + esc(app.imagen_portada) + '" alt="" loading="lazy" decoding="async">' : '') +
+    '</a>' +
+    '<div class="tarjeta__cuerpo">' +
+      '<div class="tarjeta__meta">' +
+        (app.icono ? '<img class="tarjeta__icono" src="' + esc(app.icono) + '" alt="" loading="lazy">' : '') +
+        '<span class="chip chip--calc" data-calc="' + esc(app.calculadora) + '">' + esc(app.calculadora) + '</span>' +
+        (app.etiqueta ? '<span class="tarjeta__etq">' + esc(app.etiqueta) + '</span>' : '') +
+        (app.version ? '<span class="tarjeta__ver">' + esc(app.version) + '</span>' : '') +
+      '</div>' +
+      '<h3 class="tarjeta__titulo"><a href="' + href + '">' + esc(app.titulo) + '</a></h3>' +
+      (app.normativa ? '<p class="tarjeta__norma">' + esc(app.normativa) + '</p>' : '') +
+      '<p class="tarjeta__resumen">' + esc(app.resumen || '') + '</p>' +
+      '<div class="tarjeta__pie">' +
+        '<div class="precio"><span>Licencia</span><b class="' + (app.precio ? '' : 'consultar') + '">' + esc(textoPrecio(app)) + '</b></div>' +
+        '<span class="enlace-flecha">Ver detalles ›</span>' +
+      '</div>' +
+      '<div class="tarjeta__acciones">' +
+        '<button type="button" class="btn btn--azul" data-accion="comprar"' + (sesion ? '' : ' title="Requiere iniciar sesión"') + '>' +
+          (sesion ? ICO.carrito : ICO.candado) + '<span>Comprar licencia</span></button>' +
+        (app.ruta_demo
+          ? '<button type="button" class="btn btn--gris" data-accion="demo"' + (sesion ? '' : ' title="Requiere iniciar sesión"') + '>' + (sesion ? ICO.descargar : ICO.candado) + '<span>Descargar DEMO gratis</span></button>'
+          : '<button type="button" class="btn btn--gris" disabled>' + ICO.reloj + '<span>Demo próximamente</span></button>') +
+      '</div>' +
+    '</div>';
+  el.querySelector('[data-accion="comprar"]').addEventListener('click', () => abrirModalPago(app));
+  const botonDemo = el.querySelector('[data-accion="demo"]');
+  if (botonDemo) botonDemo.addEventListener('click', () => pedirDemo(app, botonDemo));
+  return el;
+}
+
+function renderizarHero() {
+  $('dato-apps').textContent = APPS.length;
+  const contenedor = $('hero-chips');
+  contenedor.innerHTML = '';
+  APPS.slice(0, 3).forEach((app, i) => {
+    const a = document.createElement('a');
+    a.className = 'hero__chip hero__chip--' + (i + 1);
+    a.href = '#/app/' + encodeURIComponent(app.id);
+    a.tabIndex = -1;
+    const norma = app.normativa ? ' · ' + app.normativa.split(' · ')[0] : '';
+    a.innerHTML = (app.icono ? '<span class="hero__chip-ico"><img src="' + esc(app.icono) + '" alt=""></span>' : '') +
+      '<span><b>' + esc(app.titulo) + '</b><small>' + esc(app.calculadora + norma) + '</small></span>';
+    contenedor.appendChild(a);
+  });
+}
+
+function renderizarPie() {
+  $('pie-apps').innerHTML = APPS.map(a => '<li><a href="#/app/' + encodeURIComponent(a.id) + '">' + esc(a.titulo) + '</a></li>').join('');
+  $('pie-anio').textContent = new Date().getFullYear();
+}
+
+/* =====================================================================
+   ENTRADA INDIVIDUAL
+   ===================================================================== */
+function mostrarEntrada(app) {
+  appActual = app;
+  const icono = $('art-icono');
+  icono.classList.toggle('hidden', !app.icono);
+  if (app.icono) { icono.src = app.icono; icono.alt = 'Icono de ' + app.titulo; }
+  $('art-etiqueta').textContent = app.etiqueta || '';
+  $('art-etiqueta').classList.toggle('hidden', !app.etiqueta);
+  $('art-calc').textContent = app.calculadora;
+  $('art-calc').dataset.calc = app.calculadora;
+  $('art-titulo').textContent = app.titulo;
+  $('art-eslogan').textContent = app.eslogan || '';
+  $('art-eslogan').classList.toggle('hidden', !app.eslogan);
+  $('art-meta').innerHTML = [
+    app.version ? '<span>Versión ' + esc(String(app.version).replace(/^v/i, '')) + '</span>' : '',
+    app.normativa ? '<span>' + esc(app.normativa) + '</span>' : '',
+    app.fecha ? '<span>' + esc(app.fecha) + '</span>' : ''
+  ].join('');
+  $('art-portada').classList.toggle('hidden', !app.imagen_portada);
+  if (app.imagen_portada) { $('art-imagen').src = app.imagen_portada; $('art-imagen').alt = 'Portada de ' + app.titulo; }
+  $('art-contenido').innerHTML = app.contenido_html || '';
+  $('migas-calc').textContent = app.calculadora;
+  $('migas-titulo').textContent = app.titulo;
+
+  // Tarjeta lateral
+  const latIcono = $('lat-icono');
+  latIcono.classList.toggle('hidden', !app.icono);
+  if (app.icono) latIcono.src = app.icono;
+  $('lat-titulo').textContent = app.titulo;
+  $('lat-sub').textContent = [app.calculadora, app.version].filter(Boolean).join(' · ');
+  $('art-precio').textContent = textoPrecio(app);
+  $('art-precio').classList.toggle('consultar', !app.precio);
+  $('barra-precio').textContent = textoPrecio(app);
+  $('barra-precio').classList.toggle('consultar', !app.precio);
+  $('ficha-calc').textContent = app.calculadora;
+  $('ficha-version').textContent = app.version || '—';
+  $('ficha-norma').textContent = app.normativa || '—';
+  $('ficha-fecha').textContent = app.fecha || '—';
+  $('lat-wa').href = enlaceWA('Hola Axel, tengo una consulta sobre la app ' + app.titulo + ' (' + app.calculadora + ').');
+  $('link-compartir-wa').href = 'https://wa.me/?text=' + encodeURIComponent(app.titulo + ' para ' + app.calculadora + ': ' + location.href);
+
+  actualizarBotonesEntrada();
+  renderizarOtras(app);
+  document.title = app.titulo + ' · Torres & Ingeniería';
+  cambiarVista('entrada');
+}
+
+function actualizarBotonesEntrada() {
+  const app = appActual;
+  if (!app) return;
+  const sesion = !!perfilActual;
+  const botonDemo = $('art-btn-demo');
+  if (!app.ruta_demo) {
+    botonDemo.disabled = true;
+    botonDemo.innerHTML = ICO.reloj + '<span>Demo próximamente</span>';
+  } else {
+    botonDemo.disabled = false;
+    botonDemo.innerHTML = (sesion ? ICO.descargar : ICO.candado) + '<span>Descargar DEMO gratis</span>';
+  }
+  $('art-btn-comprar').innerHTML = (sesion ? ICO.carrito : ICO.candado) + '<span>Comprar licencia</span>';
+  $('lat-aviso-sesion').classList.toggle('hidden', sesion);
+}
+
+function renderizarOtras(app) {
+  const otras = APPS.filter(a => a.id !== app.id).slice(0, 3);
+  $('otras').classList.toggle('hidden', otras.length === 0);
+  const contenedor = $('otras-apps');
+  contenedor.innerHTML = '';
+  otras.forEach(a => contenedor.appendChild(crearTarjeta(a)));
+}
+
+function pedirDemo(app, boton = null) {
+  if (!app.ruta_demo) return mostrarAlerta('La demo de ' + app.titulo + ' estará disponible pronto.');
+  if (!perfilActual) {
+    return abrirModalAuth('login', 'Inicia sesión o regístrate gratis para descargar esta DEMO.', () => pedirDemo(app));
+  }
+  descargarArchivo(BUCKET_DEMOS, app.ruta_demo, boton);
+}
+
+/* =====================================================================
+   VENTANAS (abrir, cerrar, Esc, foco)
+   ===================================================================== */
+let focoPrevio = null;
+function abrirModal(id) {
+  const m = $(id);
+  if (m.classList.contains('hidden') && !document.querySelector('.modal:not(.hidden), .visor:not(.hidden)')) focoPrevio = document.activeElement;
+  m.classList.remove('hidden');
+  document.body.classList.add('sin-scroll');
+}
+function cerrarModal(id) {
+  const m = $(id);
+  if (m.classList.contains('hidden')) return;
+  m.classList.add('hidden');
+  if (!document.querySelector('.modal:not(.hidden), .visor:not(.hidden)')) {
+    document.body.classList.remove('sin-scroll');
+    if (focoPrevio && document.contains(focoPrevio) && focoPrevio.focus) focoPrevio.focus({ preventScroll: true });
+    focoPrevio = null;
+  }
+}
+function cerrarPorId(id) {
+  if (id === 'modal-auth') cerrarModalAuth();
+  else if (id === 'modal-pago') cerrarModalPago();
+  else if (id === 'visor') cerrarModal('visor');
+}
+function cerrarMenus() {
+  $('nav').classList.remove('abierto');
+  $('nav-hamb').setAttribute('aria-expanded', 'false');
+  $('user-badge-nav').classList.remove('abierto');
+  $('usuario-btn').setAttribute('aria-expanded', 'false');
+}
+
+/* ---------- Login / registro ---------- */
+function abrirModalAuth(modo = 'login', mensaje = null, alContinuar = null) {
+  accionPendiente = alContinuar;
+  cambiarModoAuth(modo);
+  $('modal-subtitulo').textContent = mensaje || 'Necesitas iniciar sesión o registrarte para continuar.';
+  abrirModal('modal-auth');
+  setTimeout(() => (modo === 'login' ? $('login-identificador') : $('reg-username')).focus(), 80);
+}
+function cerrarModalAuth() {
+  accionPendiente = null;
+  cerrarModal('modal-auth');
+}
+function cambiarModoAuth(modo) {
+  const isLogin = modo === 'login';
+  $('form-login').classList.toggle('hidden', !isLogin);
+  $('form-register').classList.toggle('hidden', isLogin);
+  $('tab-login').classList.toggle('activo', isLogin);
+  $('tab-login').setAttribute('aria-selected', isLogin ? 'true' : 'false');
+  $('tab-register').classList.toggle('activo', !isLogin);
+  $('tab-register').setAttribute('aria-selected', isLogin ? 'false' : 'true');
+  $('auth-titulo').textContent = isLogin ? 'Inicia sesión' : 'Crea tu cuenta';
+  limpiarMensajeAuth();
+}
+function mensajeAuth(texto, ok = false) {
+  const m = $('auth-mensaje');
+  m.textContent = texto;
+  m.className = 'mensaje ' + (ok ? 'mensaje--ok' : 'mensaje--error');
+}
+function limpiarMensajeAuth() {
+  const m = $('auth-mensaje');
+  m.textContent = '';
+  m.className = 'mensaje hidden';
+}
+function terminarAuth(textoBienvenida) {
+  const accion = accionPendiente;
+  accionPendiente = null;
+  cerrarModal('modal-auth');
+  $('form-login').reset();
+  $('form-register').reset();
+  mostrarAlerta(textoBienvenida, true);
+  if (accion) setTimeout(accion, 220);
+}
+
+/* ---------- Pago ---------- */
+function abrirModalPago(app) {
+  if (!app) return;
+  if (!perfilActual) {
+    return abrirModalAuth('login', 'Inicia sesión o regístrate para asociar tu compra a tu cuenta.', () => abrirModalPago(app));
+  }
+  const icono = $('pago-icono');
+  icono.classList.toggle('hidden', !app.icono);
+  if (app.icono) icono.src = app.icono;
+  $('pago-titulo').textContent = app.titulo;
+  $('pago-programa-titulo').textContent = [app.calculadora, app.version].filter(Boolean).join(' · ');
+  $('pago-precio').textContent = textoPrecio(app);
+  $('pago-precio').classList.toggle('consultar', !app.precio);
+  $('pago-consultar').classList.toggle('hidden', !!app.precio);
+  $('link-consultar-precio').href = enlaceWA('Hola, soy el usuario *' + perfilActual.username + '* (' + perfilActual.email + '). Quiero la licencia de *' + app.titulo + '* (' + app.calculadora + '). ¿Cuál es el precio?');
+  $('btn-activacion-wa').href = enlaceWA(mensajeActivacion(app));
+  seleccionarMetodoPago('yape');
+  abrirModal('modal-pago');
+}
+function mensajeActivacion(app) {
+  const nombre = app.titulo + (app.version ? ' ' + app.version : '');
+  return [
+    'Hola, soy el usuario *' + perfilActual.username + '* (' + perfilActual.email + ').',
+    'Realicé el pago por la licencia de *' + nombre + '* (' + app.calculadora + ')' + (app.precio ? ' por ' + app.precio : '') + '.',
+    'Adjunto mi comprobante de pago y el SERIAL de mi calculadora para su activación.',
+    '',
+    'SERIAL: '
+  ].join('\n');
+}
+function cerrarModalPago() { cerrarModal('modal-pago'); }
+function seleccionarMetodoPago(metodo) {
+  ['yape', 'dale', 'paypal'].forEach(m => {
+    $('pago-panel-' + m).classList.toggle('hidden', m !== metodo);
+    const b = $('btn-tab-' + m);
+    b.classList.toggle('activo', m === metodo);
+    b.setAttribute('aria-selected', m === metodo ? 'true' : 'false');
+  });
+}
+
+/* ---------- Visor de imágenes ---------- */
+function abrirVisor(src, alt, pixel) {
+  const img = $('visor-img');
+  img.src = src;
+  img.alt = alt || '';
+  img.classList.toggle('ti-pixel', !!pixel);
+  abrirModal('visor');
+}
+
+/* =====================================================================
+   AUTENTICACIÓN SUPABASE
+   ===================================================================== */
+function errorConexion() {
+  mostrarAlerta('No se pudo conectar con el servicio de cuentas. Revisa tu conexión e inténtalo de nuevo.');
+}
+
+async function establecerUsuario(user) {
+  if (!user) return;
+  if (perfilActual && perfilActual.id === user.id) return;
+  if (cargaUsuario && cargaUsuario.id === user.id) return cargaUsuario.promesa;
+  const promesa = (async () => {
+    let perfil = null;
+    try {
+      const { data } = await supabaseClient.from('perfiles_usuarios').select('*').eq('id', user.id).single();
+      perfil = data;
+    } catch (e) { /* sin perfil: se usa el respaldo */ }
+    const fallbackUsername = (user.user_metadata && user.user_metadata.username) || String(user.email || '').split('@')[0];
+    perfilActual = perfil || { id: user.id, username: fallbackUsername, email: user.email };
+    if (!perfilActual.email) perfilActual.email = user.email;
+    actualizarUISesion();
+    cargarMisLicencias();
+  })();
+  cargaUsuario = { id: user.id, promesa };
+  try { await promesa; } finally { cargaUsuario = null; }
+}
+
+function actualizarUISesion() {
+  const sesion = !!perfilActual;
+  $('btn-abrir-login').classList.toggle('hidden', sesion);
+  $('user-badge-nav').classList.toggle('hidden', !sesion);
+  if (sesion) {
+    const inicial = String(perfilActual.username || '?').charAt(0).toUpperCase();
+    $('nav-avatar').textContent = inicial;
+    $('nav-username').textContent = perfilActual.username;
+    $('menu-username').textContent = perfilActual.username;
+    $('menu-email').textContent = perfilActual.email || '';
+    $('lic-avatar').textContent = inicial;
+    $('lic-username').textContent = perfilActual.username;
+    $('lic-email').textContent = perfilActual.email || '';
+  }
+  $('licencias-bloqueado').classList.toggle('hidden', sesion);
+  $('licencias-panel').classList.toggle('hidden', !sesion);
+  renderizarPortada();
+  if (appActual) {
+    actualizarBotonesEntrada();
+    if (vistaActual === 'entrada') renderizarOtras(appActual);
+  }
+}
+
+function limpiarSesion() {
+  perfilActual = null;
+  $('lista-comprados').innerHTML = '';
+  actualizarUISesion();
+}
+
+async function registrarse(e) {
+  e.preventDefault();
+  if (!supabaseClient) return errorConexion();
+  const username = $('reg-username').value.trim();
+  const email = $('reg-email').value.trim();
+  const password = $('reg-password').value;
+
+  if (!/^[A-Za-z0-9_.-]{3,25}$/.test(username)) return mensajeAuth('El nombre de usuario debe tener de 3 a 25 caracteres, sin espacios (letras, números, _ . -).');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return mensajeAuth('Escribe un correo válido.');
+  if (password.length < 6) return mensajeAuth('La contraseña debe tener al menos 6 caracteres.');
+
+  const boton = $('btn-registro');
+  ponerCargando(boton, true, 'Creando cuenta…');
+  try {
+    const { data: existeUser } = await supabaseClient.rpc('obtener_email_por_username', { p_username: username });
+    if (existeUser) return mensajeAuth('Ese nombre de usuario (ID) ya está ocupado. Prueba con otro.');
+
+    const { data, error } = await supabaseClient.auth.signUp({ email, password, options: { data: { username } } });
+    if (error) return mensajeAuth('No se pudo crear la cuenta: ' + traducirError(error.message));
+
+    if (data.session) {
+      await establecerUsuario(data.user);
+      renderizarPortada();
+      terminarAuth('¡Cuenta creada! Ya puedes descargar demos y comprar licencias.');
+    } else if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      mensajeAuth('Ese correo ya tiene una cuenta. Inicia sesión con tu usuario o correo.');
+    } else {
+      // Supabase pide confirmar el correo antes de iniciar sesión
+      const accion = accionPendiente;
+      cambiarModoAuth('login');
+      accionPendiente = accion;
+      $('login-identificador').value = username;
+      mensajeAuth('Te envié un correo a ' + email + '. Confírmalo y luego inicia sesión aquí con tu usuario o correo.', true);
+    }
+  } catch (err) {
+    mensajeAuth('Error de conexión. Inténtalo de nuevo.');
+  } finally {
+    ponerCargando(boton, false);
+  }
+}
+
+async function iniciarSesion(e) {
+  e.preventDefault();
+  if (!supabaseClient) return errorConexion();
+  const identificador = $('login-identificador').value.trim();
+  const password = $('login-password').value;
+  if (!identificador || !password) return mensajeAuth('Escribe tu usuario o correo y tu contraseña.');
+
+  const boton = $('btn-login');
+  ponerCargando(boton, true, 'Ingresando…');
+  try {
+    let emailParaLogin = identificador;
+    if (!identificador.includes('@')) {
+      const { data: emailEncontrado, error: errorRpc } = await supabaseClient.rpc('obtener_email_por_username', { p_username: identificador });
+      if (errorRpc) return mensajeAuth('No se pudo verificar el usuario: ' + traducirError(errorRpc.message));
+      if (!emailEncontrado) return mensajeAuth('No existe ninguna cuenta con ese nombre de usuario.');
+      emailParaLogin = emailEncontrado;
+    }
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email: emailParaLogin, password });
+    if (error) {
+      if (/not confirmed/i.test(error.message)) return mensajeAuth('Tu correo aún no está confirmado. Revisa tu bandeja de entrada (y la carpeta de spam).');
+      if (/rate limit|too many/i.test(error.message)) return mensajeAuth(traducirError(error.message));
+      return mensajeAuth('Usuario/correo o contraseña incorrectos.');
+    }
+
+    await establecerUsuario(data.user);
+    renderizarPortada();
+    terminarAuth('Bienvenido de nuevo, ' + perfilActual.username);
+  } catch (err) {
+    mensajeAuth('Error de conexión. Inténtalo de nuevo.');
+  } finally {
+    ponerCargando(boton, false);
+  }
+}
+
+async function cerrarSesion() {
+  cerrarMenus();
+  try { if (supabaseClient) await supabaseClient.auth.signOut(); } catch (e) { /* se limpia igual */ }
+  limpiarSesion();
+  mostrarAlerta('Cerraste sesión.', true);
+  if (vistaActual === 'licencias') location.hash = '#/';
+}
+
+function revisarAccesoLicencias() {
+  if (authListo && !perfilActual && vistaActual === 'licencias' && $('modal-auth').classList.contains('hidden')) {
+    abrirModalAuth('login', 'Inicia sesión para ver tus licencias y descargar tus programas.');
+  }
+}
+
+/* =====================================================================
+   MIS LICENCIAS (tabla licencias_compradas, privada por user_id)
+   ===================================================================== */
+async function cargarMisLicencias() {
+  if (!perfilActual || !supabaseClient) return;
+  const contenedor = $('lista-comprados');
+  const usuario = perfilActual.id;
+  contenedor.innerHTML = '<div class="lista-estado"><span class="spinner" aria-hidden="true"></span>Cargando tus licencias…</div>';
+  let compras = null, error = null;
+  try {
+    ({ data: compras, error } = await supabaseClient
+      .from('licencias_compradas')
+      .select('*')
+      .eq('user_id', perfilActual.id)
+      .order('actualizado_en', { ascending: false }));
+  } catch (e) { error = e; }
+  if (!perfilActual || perfilActual.id !== usuario) return;   // cerró sesión mientras cargaba
+
+  if (error) {
+    contenedor.innerHTML = '<div class="lista-estado">No se pudieron cargar tus licencias. Toca «Actualizar» para intentarlo de nuevo.</div>';
+    return;
+  }
+  if (!compras || compras.length === 0) {
+    contenedor.innerHTML = '<div class="lista-vacia">' + ICO.caja +
+      '<h3>Aún no tienes licencias en esta cuenta</h3>' +
+      '<p>Cuando compres una app y la active, aparecerá aquí con sus actualizaciones.</p>' +
+      '<a class="btn btn--azul" href="#/apps">Ver las apps</a></div>';
+    return;
+  }
+  contenedor.innerHTML = '';
+  compras.forEach(item => contenedor.appendChild(crearItemLicencia(item)));
+}
+
+function buscarAppPorNombre(nombre) {
+  const n = normalizar(nombre);
+  if (!n) return null;
+  return APPS.find(a => {
+    const t = normalizar(a.titulo);
+    return n.includes(t) || t.includes(n);
+  }) || null;
+}
+
+function crearItemLicencia(item) {
+  const app = buscarAppPorNombre(item.nombre_programa);
+  const fechaAct = item.actualizado_en
+    ? new Date(item.actualizado_en).toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' })
+    : '';
+  const el = document.createElement('div');
+  el.className = 'licencia';
+  el.innerHTML =
+    (app && app.icono
+      ? '<img class="licencia__icono" src="' + esc(app.icono) + '" alt="">'
+      : '<span class="licencia__icono licencia__icono--gen">' + ICO.calc + '</span>') +
+    '<div class="licencia__info">' +
+      '<div class="licencia__chips"><span class="chip chip--ok">' + ICO.check + 'Licencia activa</span>' +
+        '<span class="chip">' + esc(item.version || 'v1.0') + '</span>' +
+        (app ? '<span class="chip chip--calc" data-calc="' + esc(app.calculadora) + '">' + esc(app.calculadora) + '</span>' : '') +
+      '</div>' +
+      '<h3>' + esc(item.nombre_programa || 'Programa') + '</h3>' +
+      '<p>' + (fechaAct ? 'Última actualización: ' + esc(fechaAct) : 'Programa vinculado a tu calculadora') + '</p>' +
+    '</div>' +
+    '<button type="button" class="btn btn--azul">' + ICO.descargar + '<span>Descargar programa</span></button>';
+  const boton = el.querySelector('button');
+  boton.addEventListener('click', () => descargarArchivo(BUCKET_PRIVADO, item.ruta_archivo_privado, boton));
+  return el;
+}
+
+/* =====================================================================
+   DESCARGAS (enlace firmado de 60 s en buckets privados)
+   ===================================================================== */
+async function descargarArchivo(bucket, rutaArchivo, boton = null) {
+  if (!supabaseClient) return errorConexion();
+  if (!rutaArchivo) return mostrarAlerta('Archivo aún no disponible.');
+  ponerCargando(boton, true, 'Preparando descarga…');
+  try {
+    const { data, error } = await supabaseClient.storage.from(bucket).createSignedUrl(rutaArchivo, SEGUNDOS_ENLACE, { download: true });
+    if (error) return mostrarAlerta('Archivo aún no disponible o error: ' + traducirError(error.message));
+    const a = document.createElement('a');
+    a.href = data.signedUrl;
+    a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    mostrarAlerta('Tu descarga comenzó.', true);
+  } catch (err) {
+    mostrarAlerta('Error de conexión. Inténtalo de nuevo.');
+  } finally {
+    ponerCargando(boton, false);
+  }
+}
+
+/* =====================================================================
+   ARRANQUE
+   ===================================================================== */
+function configurarPagos() {
+  [['img-qr-yape', QR_YAPE_IMG], ['img-qr-dale', QR_DALE_IMG], ['img-qr-paypal', QR_PAYPAL_IMG]].forEach(([id, src]) => {
+    const img = $(id);
+    img.addEventListener('error', () => img.parentElement.classList.add('qr-faltante'), { once: true });
+    img.src = src;
+  });
+  $('txt-num-yape').textContent = NUMERO_YAPE;
+  $('txt-num-dale').textContent = NUMERO_DALE;
+  $('txt-correo-paypal').textContent = CORREO_PAYPAL;
+  document.querySelectorAll('[data-titular]').forEach(el => { el.textContent = TITULAR_CUENTAS; });
+  const paypal = $('link-paypal-directo');
+  if (/tuusuario/i.test(ENLACE_PAYPAL_ME)) paypal.classList.add('hidden');
+  else paypal.href = ENLACE_PAYPAL_ME;
+}
+
+function configurarContacto() {
+  const consulta = enlaceWA('Hola Axel, tengo una consulta sobre tus apps para calculadora.');
+  ['contacto-wa', 'pie-wa'].forEach(id => { $(id).href = consulta; });
+  $('guia-wa').href = enlaceWA('Hola Axel, tengo un problema para instalar una app en mi calculadora.');
+  $('contacto-wa-num').textContent = telefonoBonito();
+  ['contacto-mail', 'pie-mail'].forEach(id => { $(id).href = 'mailto:' + CORREO_SOPORTE; });
+  $('link-olvido').href = enlaceWA('Hola, olvidé la contraseña de mi cuenta en Torres & Ingeniería. Mi usuario es: ');
+}
+
+function configurarEventos() {
+  window.addEventListener('hashchange', aplicarRuta);
+
+  // Un enlace a la ruta en la que ya estás vuelve a aplicarla (ej. «Apps» baja al catálogo)
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#/"]');
+    if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); aplicarRuta(); }
+  });
+
+  // Menú del celular y menú de usuario
+  $('nav-hamb').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const abierto = $('nav').classList.toggle('abierto');
+    $('nav-hamb').setAttribute('aria-expanded', abierto ? 'true' : 'false');
+  });
+  $('usuario-btn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const abierto = $('user-badge-nav').classList.toggle('abierto');
+    $('usuario-btn').setAttribute('aria-expanded', abierto ? 'true' : 'false');
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#usuario-menu') && !e.target.closest('#nav-links')) cerrarMenus();
+  });
+  $('btn-cerrar-sesion').addEventListener('click', cerrarSesion);
+  $('btn-abrir-login').addEventListener('click', () => abrirModalAuth('login', 'Entra con tu nombre de usuario o tu correo.'));
+  document.querySelectorAll('[data-abrir-login]').forEach(b => b.addEventListener('click', () => abrirModalAuth('login')));
+  document.querySelectorAll('[data-abrir-registro]').forEach(b => b.addEventListener('click', () => abrirModalAuth('register', 'Crea tu cuenta gratis para descargar demos y comprar licencias.')));
+
+  // Filtros
+  document.querySelectorAll('[data-filtro]').forEach(b => b.addEventListener('click', () => filtrarApps(b.dataset.filtro)));
+
+  // Ventanas
+  document.querySelectorAll('[data-cerrar]').forEach(el => el.addEventListener('click', () => cerrarPorId(el.closest('.modal').id)));
+  $('tab-login').addEventListener('click', () => cambiarModoAuth('login'));
+  $('tab-register').addEventListener('click', () => cambiarModoAuth('register'));
+  $('form-login').addEventListener('submit', iniciarSesion);
+  $('form-register').addEventListener('submit', registrarse);
+  document.querySelectorAll('.ver-pass').forEach(b => {
+    b.innerHTML = ICO.ojo;
+    b.addEventListener('click', () => {
+      const input = b.parentElement.querySelector('input');
+      const ver = input.type === 'password';
+      input.type = ver ? 'text' : 'password';
+      b.innerHTML = ver ? ICO.ojoNo : ICO.ojo;
+      b.setAttribute('aria-label', ver ? 'Ocultar contraseña' : 'Mostrar contraseña');
+    });
+  });
+  document.querySelectorAll('[data-metodo]').forEach(b => b.addEventListener('click', () => seleccionarMetodoPago(b.dataset.metodo)));
+  document.querySelectorAll('[data-copiar]').forEach(b => b.addEventListener('click', () => {
+    copiarTexto({ yape: NUMERO_YAPE, dale: NUMERO_DALE, paypal: CORREO_PAYPAL }[b.dataset.copiar]);
+  }));
+  document.querySelectorAll('[data-cerrar-pago]').forEach(a => a.addEventListener('click', cerrarModalPago));
+
+  // Entrada
+  $('art-btn-comprar').addEventListener('click', () => abrirModalPago(appActual));
+  $('barra-btn-comprar').addEventListener('click', () => abrirModalPago(appActual));
+  $('art-btn-demo').addEventListener('click', () => appActual && pedirDemo(appActual, $('art-btn-demo')));
+  $('btn-copiar-enlace').addEventListener('click', () => copiarTexto(location.href));
+  $('art-contenido').addEventListener('click', (e) => {
+    const img = e.target.closest('img');
+    if (img && !img.closest('a')) abrirVisor(img.currentSrc || img.src, img.alt, img.classList.contains('ti-pixel'));
+  });
+  $('art-portada').addEventListener('click', () => abrirVisor($('art-imagen').currentSrc || $('art-imagen').src, $('art-imagen').alt, false));
+  $('visor').addEventListener('click', () => cerrarModal('visor'));
+
+  // Mis licencias
+  $('btn-actualizar-lic').addEventListener('click', cargarMisLicencias);
+
+  // Teclado: Esc cierra; Tab no sale de la ventana abierta
+  document.addEventListener('keydown', (e) => {
+    const abiertos = document.querySelectorAll('.modal:not(.hidden), .visor:not(.hidden)');
+    const ventana = abiertos[abiertos.length - 1];
+    if (e.key === 'Escape') {
+      if (ventana) cerrarPorId(ventana.id); else cerrarMenus();
+    } else if (e.key === 'Tab' && ventana) {
+      const focos = Array.from(ventana.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')).filter(x => x.offsetParent !== null);
+      if (!focos.length) return;
+      const primero = focos[0], ultimo = focos[focos.length - 1];
+      if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+      else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+    }
+  });
+}
+
+function revisarErrorEnURL() {
+  // Si el enlace de confirmación del correo expiró, Supabase vuelve con #error=...
+  const h = location.hash || '';
+  if (h.indexOf('error_description=') === -1) return;
+  const p = new URLSearchParams(h.replace(/^#/, ''));
+  const desc = p.get('error_description') || '';
+  mostrarAlerta(/expired|invalid/i.test(desc)
+    ? 'El enlace del correo expiró o no es válido. Inicia sesión o pide otro.'
+    : 'No se pudo completar el acceso: ' + desc);
+  history.replaceState(null, '', location.pathname + location.search);
+}
+
+async function iniciarAuth() {
+  if (!supabaseClient) { authListo = true; return; }
+  try {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+    if (session) await establecerUsuario(session.user);
+  } catch (e) {
+    console.warn('No se pudo recuperar la sesión:', e);
+  }
+  authListo = true;
+
+  // Cambios de sesión (otra pestaña, confirmación por correo, sesión vencida).
+  // Supabase recomienda no llamar a sus funciones dentro de este aviso: se difiere con setTimeout.
+  supabaseClient.auth.onAuthStateChange((evento, session) => {
+    setTimeout(() => {
+      if (evento === 'SIGNED_OUT') {
+        if (perfilActual) limpiarSesion();
+      } else if (session && session.user && (!perfilActual || perfilActual.id !== session.user.id)) {
+        if (evento === 'SIGNED_IN' || evento === 'TOKEN_REFRESHED' || evento === 'USER_UPDATED') establecerUsuario(session.user);
+      }
+    }, 0);
+  });
+  revisarAccesoLicencias();
+}
+
+function iniciar() {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  document.documentElement.classList.remove('ruta-interna');
+  configurarPagos();
+  configurarContacto();
+  configurarEventos();
+  renderizarHero();
+  contarFiltros();
+  renderizarPortada();
+  renderizarPie();
+  revisarErrorEnURL();
+  aplicarRuta();
+  iniciarAuth();
+  if (!supabaseClient) {
+    mostrarAlerta('No se pudo conectar con el servicio de cuentas. Puedes ver el catálogo; para descargar o comprar, inténtalo más tarde.');
+  }
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+else iniciar();
+</script>
+</body>
+</html>

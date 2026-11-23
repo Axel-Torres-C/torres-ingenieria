@@ -1,0 +1,8 @@
+Pon aquí tus códigos QR de pago con estos nombres exactos:
+
+  qr-yape.png    (Yape / Plin)
+  qr-dale.png    (Dale)
+  qr-paypal.png  (PayPal)
+
+Si quieres usar otros nombres o .jpg, cámbialos en index.html, sección CONFIGURACIÓN
+(QR_YAPE_IMG, QR_DALE_IMG y QR_PAYPAL_IMG).
