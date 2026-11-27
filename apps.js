@@ -222,7 +222,7 @@ const ENTRADAS_APPS = [
     version: 'v1.0.1',
     calculadora: 'HP Prime',
     fecha: 'Noviembre 2026',
-    precio: 'S/ 30.00 - $ 9.00	',
+    precio: 'S/ 25.00 - $ 8.00',
     ruta_demo: '',                                // ← cuando subas la demo, pon aquí su nombre (ej. 'PAVIMENTOS_DEMO.hpappdir.zip')
     imagen_portada: 'img/apps/pavimentos/portada.webp',
     icono: 'img/apps/pavimentos/icono.png',
@@ -315,7 +315,7 @@ const ENTRADAS_APPS = [
     version: 'v1.0',
     calculadora: 'HP 50g',
     fecha: 'Octubre 2026',
-    precio: 'S/ 20.00 - $ 7.00',                                   // ← PENDIENTE: tu precio, ej. 'S/ 25.00'
+    precio: 'S/ 15.00 - $ 5.00',                                   // ← PENDIENTE: tu precio, ej. 'S/ 25.00'
     ruta_demo: '',                                // ← vacío = «Demo próximamente»
     imagen_portada: 'img/apps/cbr/portada.webp',
     icono: 'img/apps/cbr/icono.png',
@@ -393,99 +393,148 @@ const ENTRADAS_APPS = [
     `
   },
   
-    /* ===================================================================
-     1 · ALBAÑILERÍA ESTRUCTURAL · HP Prime
+  /* ===================================================================
+     4 · HOJA EXCEL · DISEÑO DE MURO DE ALBAÑILERÍA CONFINADA
      =================================================================== */
   {
-    id: 'SDE',
-    titulo: 'SDE',
-    version: 'v4.4.1',
+    id: 'excel-diseno-muro-albanileria',
+    titulo: 'Diseño de Muro de Albañilería Confinada',
+    version: 'v1.0',
     calculadora: 'Excel',
     fecha: 'Noviembre 2026',
-    precio: 'GRATIS',                                   // ← PENDIENTE: tu precio, ej. 'S/ 45.00'
-    ruta_demo: 'ALBA_DEMO.hpappdir.zip',          // ← mismo nombre que en el bucket «programas-demo»
-    imagen_portada: 'img/apps/albanileria/portada.webp',
-    icono: 'img/apps/albanileria/icono.png',
+    precio: 'S/ 5.00 - $ 2.00',                                   // ← PENDIENTE: tu precio, ej. 'S/ 30.00 - $ 9.00'
+    ruta_demo: 'EXCEL_DISMURO_DEMO.zip',        // ← zip con tus apuntes + la práctica EXM_ALBA_PRAC_F3 (súbelo a «programas-demo»)
+    imagen_portada: 'img/apps/excel-muro/portada.webp',
+    icono: 'img/apps/excel-muro/icono.png',
     etiqueta: 'Nuevo',
     normativa: 'E.070 · E.030 · E.020',
-    eslogan: 'Del plano al análisis sísmico. En tu HP Prime.',
-    resumen: 'Modela la planta, reparte cada losa entre sus muros y verifica la densidad de muros, el esfuerzo axial y el análisis sísmico estático con la norma peruana.',
+    eslogan: 'Del dato del muro al detalle de armado. En una hoja de Excel.',
+    resumen: 'Diseña un muro de albañilería confinada piso por piso con la E.070: axial, agrietamiento, fisuración, columnas y soleras. De regalo: la app ALBA HP para HP Prime (versión alfa).',
     contenido_html: `
-      <p class="ti-lead">Modela la planta de una edificación de albañilería confinada, reparte cada losa entre sus muros y obtén la densidad de muros, el esfuerzo axial y el análisis sísmico estático. Todo en la misma calculadora que llevas a clase y a la obra.</p>
+      <p class="ti-lead">Una hoja de Excel que diseña un muro de albañilería confinada piso por piso. Escribes los datos del muro y las cargas de cada piso, y obtienes las verificaciones de la E.070, el diseño de las columnas de confinamiento y de la viga solera, y su detalle de armado.</p>
+
+      <div class="ti-aviso ti-aviso--ok"><b>De regalo con tu compra:</b> la app <b>ALBA HP · Diseño de muros</b> para HP Prime, versión alfa, que resuelve el mismo diseño en la calculadora.</div>
 
       <div class="ti-normativa">
         <span class="ti-norma"><b>E.070</b> Albañilería</span>
         <span class="ti-norma"><b>E.030</b> Diseño sismorresistente</span>
         <span class="ti-norma"><b>E.020</b> Cargas</span>
+        <span class="ti-norma"><b>E.060 · ACI 318</b> Factores φ</span>
       </div>
 
-      <h3>Seis pestañas. Todo el flujo de diseño.</h3>
-      <p>Archivo, Modelado, Losas, Cargas, Sismo y Análisis, en el mismo orden en que resuelves el ejercicio.</p>
+      <h3>Todo el diseño del muro, en orden.</h3>
+      <p>De los datos a las verificaciones, y de las verificaciones al acero de cada elemento de confinamiento.</p>
 
       <div class="ti-funciones">
         <article class="ti-funcion">
-          <span class="ti-funcion__etiqueta">Pestaña Modelado</span>
-          <h4>Modelado</h4>
-          <p>Dibuja muros, vigas y nudos en el plano o ingrésalos a mano.</p>
-          <img class="ti-pixel" src="img/apps/albanileria/modelado.png" alt="Pantalla Modelado: muros y vigas en el plano" loading="lazy">
+          <span class="ti-funcion__etiqueta">Datos</span>
+          <h4>Muro y cargas</h4>
+          <p>f'm, v'm, t, h, L, columnas, f'c y fy, y las cargas Pcm, Pcv, Ve y Me de cada piso. Dibuja el muro con sus pisos.</p>
+          <img src="img/apps/excel-muro/datos-cargas.webp" alt="Hoja de datos del muro, tabla de cargas por piso y dibujo del muro de 5 pisos" loading="lazy">
         </article>
         <article class="ti-funcion">
-          <span class="ti-funcion__etiqueta">Losas › Detalles</span>
-          <h4>Áreas tributarias</h4>
-          <p>Reparte cada losa entre sus muros: método del sobre a 45° o franja de 4e.</p>
-          <img class="ti-pixel" src="img/apps/albanileria/reparto-losa.png" alt="Reparto de la losa A1 entre los muros MX1, MX2, MY1 y MY2" loading="lazy">
+          <span class="ti-funcion__etiqueta">E.070 · 7.1.1, 8.5 y 8.6</span>
+          <h4>Verificaciones</h4>
+          <p>Esfuerzo axial máximo, agrietamiento diagonal con Vm1/Ve1 y control de fisuración Ve ≤ 0.55&nbsp;Vm.</p>
+          <img src="img/apps/excel-muro/verificaciones.webp" alt="Tablas de esfuerzo axial, agrietamiento diagonal y control de fisuración por piso" loading="lazy">
         </article>
         <article class="ti-funcion">
-          <span class="ti-funcion__etiqueta">Pestaña Cargas</span>
-          <h4>Cargas</h4>
-          <p>CM y CV por paño: peso propio, piso terminado y tabiquería.</p>
-          <img class="ti-pixel" src="img/apps/albanileria/cargas.png" alt="Pantalla Cargas: carga muerta por paño sobre el plano" loading="lazy">
+          <span class="ti-funcion__etiqueta">E.070 · 8.6.3 · Tabla 11</span>
+          <h4>Columnas de confinamiento</h4>
+          <p>Paños, longitud tributaria y fuerzas internas Pc, Vc, T y C de cada columna, con el dibujo del muro.</p>
+          <img src="img/apps/excel-muro/columnas.webp" alt="Diseño de columnas de confinamiento: paños, longitud tributaria y fuerzas de la Tabla 11" loading="lazy">
         </article>
         <article class="ti-funcion">
-          <span class="ti-funcion__etiqueta">Análisis · E.070</span>
-          <h4>Densidad y axial</h4>
-          <p>Densidad mínima de muros en X e Y y esfuerzo axial de cada muro.</p>
-          <img class="ti-pixel" src="img/apps/albanileria/densidad-axial.png" alt="Pantalla de densidad de muros y esfuerzo axial" loading="lazy">
+          <span class="ti-funcion__etiqueta">Columna C1 · piso 1</span>
+          <h4>Sección y acero</h4>
+          <p>Corte-fricción, tracción, compresión del núcleo confinado y estribos, con el detalle de armado.</p>
+          <img src="img/apps/excel-muro/columna-detalle.webp" alt="Diseño por corte-fricción y detalle de armado de la columna C1" loading="lazy">
         </article>
         <article class="ti-funcion">
-          <span class="ti-funcion__etiqueta">Pestaña Sismo</span>
-          <h4>Sismo E.030</h4>
-          <p>Parámetros Z, U, S y R; cortante basal, fuerzas por piso, volteo, centros y torsión.</p>
-          <img class="ti-pixel" src="img/apps/albanileria/sismo.png" alt="Pantalla Sismo: parámetros de sitio y sistema de la E.030" loading="lazy">
+          <span class="ti-funcion__etiqueta">E.070 · 8.6.3 b)</span>
+          <h4>Viga solera</h4>
+          <p>Tracción Ts, refuerzo longitudinal y estribos de la solera del piso agrietado.</p>
+          <img src="img/apps/excel-muro/viga-solera.webp" alt="Diseño de la viga solera del primer piso con su sección" loading="lazy">
         </article>
         <article class="ti-funcion">
-          <span class="ti-funcion__etiqueta">Pestaña Análisis</span>
-          <h4>Tablas y reporte</h4>
-          <p>Rigideces, cortantes por muro, procedimiento y reporte completo.</p>
-          <img class="ti-pixel" src="img/apps/albanileria/analisis.png" alt="Pantalla Análisis: resultados sísmicos, centros y muro elegido" loading="lazy">
+          <span class="ti-funcion__etiqueta">E.070 · 8.6.4</span>
+          <h4>Pisos superiores</h4>
+          <p>Refuerzo de columnas y soleras en los pisos que no se agrietan, piso por piso.</p>
+          <img src="img/apps/excel-muro/pisos-superiores.webp" alt="Tablas de refuerzo de columnas y soleras de los pisos superiores no agrietados" loading="lazy">
         </article>
       </div>
 
-      <ul class="ti-chips"><li>Proyectos guardados</li><li>Ejemplos de examen</li><li>Edición táctil</li></ul>
+      <ul class="ti-chips"><li>Factores φ de E.060 y ACI 318</li><li>Tabla de varillas</li><li>Resumen por elemento</li></ul>
 
       <h3>Ejemplo resuelto incluido</h3>
-      <p>El proyecto <code>ALBA_EXM_UCSM</code> viene listo para recorrer: 3 pisos, 80 m² por planta, zona 4 y suelo S3.</p>
+      <p>Muro de 8.00 m, t = 24 cm, 5 pisos de 2.80 m y 3 columnas, con f'm = 65 kg/cm² y v'm = 8.1 kg/cm².</p>
       <table class="ti-tabla">
-        <thead><tr><th>Verificación</th><th>Resultado</th><th></th></tr></thead>
+        <thead><tr><th>Resultado</th><th>Valor</th><th></th></tr></thead>
         <tbody>
-          <tr><td>Densidad de muros en X (mín. 0.02893)</td><td>0.0415</td><td><span class="ti-ok">Cumple</span></td></tr>
-          <tr><td>Densidad de muros en Y (mín. 0.02893)</td><td>0.03948</td><td><span class="ti-ok">Cumple</span></td></tr>
-          <tr><td>Esfuerzo axial: muros verificados</td><td>6 de 6 · σm máx 6.62 (MY2)</td><td><span class="ti-ok">Cumple</span></td></tr>
-          <tr><td>Peso total P · cortante basal V</td><td>206.16 tf · 92.77 tf</td><td></td></tr>
-          <tr><td>Factor de seguridad al volteo X · Y</td><td>1.39 · 1.2</td><td><span class="ti-ok">Cumple</span></td></tr>
+          <tr><td>Esfuerzo axial, piso 1 (máx. 9.75 kg/cm²)</td><td>σm = 6.47 kg/cm²</td><td><span class="ti-ok">Cumple</span></td></tr>
+          <tr><td>Control de fisuración, pisos 1 a 5</td><td>Ve ≤ 0.55&nbsp;Vm</td><td><span class="ti-ok">Cumple</span></td></tr>
+          <tr><td>Amplificación al sismo severo</td><td>Vm1/Ve1 = 3</td><td></td></tr>
+          <tr><td>Columna C1 (exterior), piso 1</td><td>24 × 30 cm · 6 φ1" · [] φ1/2": 1@5, 6@7.5, r@25</td><td></td></tr>
+          <tr><td>Viga solera, piso 1</td><td>24 × 20 cm · 4 φ5/8" · [] φ1/4": 1@5, 4@10, r@25</td><td></td></tr>
         </tbody>
       </table>
 
-      <h3>Prueba la demo</h3>
-      <div class="ti-aviso ti-aviso--info"><b>ALBA DEMO</b> se ve igual que la app final y trae el ejemplo resuelto para recorrer: pestañas, plano, reparto de cada losa, cargas, tablas, menú sísmico y reporte. No permite editar, guardar ni calcular otros proyectos, y no pide licencia.</div>
+      <h3>De regalo: ALBA HP en tu HP Prime</h3>
+      <p>Con la hoja completa recibes la app <b>ALBA HP · Diseño de muros</b> para HP Prime. Sigue el mismo diseño que el Excel y reparte las cargas con un método ideal de distribución de área tributaria a cada muro. Toca cada resultado para ver su fórmula.</p>
+      <div class="ti-funciones">
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Portada</span>
+          <h4>ALBA HP</h4>
+          <p>Ocho pestañas: Datos, Axial, Sismo, Corte, Verif, Col., Solera y Final.</p>
+          <img class="ti-pixel" src="img/apps/excel-muro/alfa-portada.webp" alt="Portada de la app ALBA HP en la HP Prime" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Axial</span>
+          <h4>Densidad y axial</h4>
+          <p>Piso por piso, con el mínimo del examen y el de la propuesta de norma.</p>
+          <img class="ti-pixel" src="img/apps/excel-muro/alfa-axial.webp" alt="Pestaña Axial: densidad de muros y esfuerzo axial del piso 1" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Gráficos</span>
+          <h4>Geometría del muro</h4>
+          <p>El muro con sus paños, columnas y pisos, y si cada piso cumple.</p>
+          <img class="ti-pixel" src="img/apps/excel-muro/alfa-muro-geometria.webp" alt="Gráfico de la geometría del muro de 5 pisos con sus paños" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Gráficos</span>
+          <h4>Sección de columna</h4>
+          <p>Armado de la columna con As requerido, As colocado y estribos.</p>
+          <img class="ti-pixel" src="img/apps/excel-muro/alfa-columna-seccion.webp" alt="Gráfico de la sección de la columna C1 del piso 1" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Col.</span>
+          <h4>Estribos y núcleo</h4>
+          <p>Tabla por piso con celdas azules para editar y chequeo de cada fila.</p>
+          <img class="ti-pixel" src="img/apps/excel-muro/alfa-estribos-nucleo.webp" alt="Tabla de estribos y núcleo de la columna C1 por piso" loading="lazy">
+        </article>
+      </div>
+      <div class="ti-aviso ti-aviso--alerta"><b>Versión alfa:</b> la app aún no está terminada y es de uso académico. No reemplaza la revisión del diseño de obra. Recibirás sus actualizaciones en Mis licencias.</div>
 
-      <h3>Instalación</h3>
+      <h3>Descarga gratis: apuntes + práctica</h3>
+      <p>El zip de la demo trae mis apuntes del formulario de verificaciones y diseño, y la hoja de la práctica <code>EXM_ALBA_PRAC_F3</code> (parámetros sísmicos, fuerzas por nivel, densidad de muros, agrietamiento y fisuración).</p>
+      <div class="ti-capturas">
+        <figure class="ti-captura">
+          <img src="img/apps/excel-muro/apuntes.webp" alt="Página de los apuntes: formulario de verificaciones y diseño" loading="lazy">
+          <figcaption>Apuntes: formulario de verificaciones y diseño (PDF).</figcaption>
+        </figure>
+        <figure class="ti-captura">
+          <img src="img/apps/excel-muro/practica.webp" alt="Hoja de la práctica de albañilería fase 3" loading="lazy">
+          <figcaption>Práctica de albañilería, fase 3 (Excel).</figcaption>
+        </figure>
+      </div>
+
+      <h3>Cómo usarla</h3>
       <ol class="ti-pasos">
-        <li><b>Instala el HP Prime Connectivity Kit.</b> Es el programa gratuito de HP para pasar archivos de la PC a la calculadora o al emulador HP Prime Virtual Calculator.</li>
-        <li><b>Descomprime el .zip.</b> Dentro está la carpeta <code>.hpappdir</code> de la app.</li>
-        <li><b>Arrastra la carpeta .hpappdir</b> completa y sin renombrarla a «Biblioteca de aplicaciones», con la calculadora conectada. Luego ábrela con la tecla <kbd>Apps</kbd>.</li>
+        <li><b>Descarga el zip</b> desde <a href="#/licencias">Mis licencias</a> cuando active tu compra: trae la hoja completa y la app de regalo.</li>
+        <li><b>Ábrelo en Excel</b> y escribe los datos del muro y la tabla de cargas por piso (celdas en azul).</li>
+        <li><b>Revisa los resultados</b> de cada verificación y el resumen de cada columna y solera.</li>
       </ol>
-      <div class="ti-aviso ti-aviso--alerta">La licencia queda ligada al número de serie de una calculadora. Si abres la app completa en una calculadora no autorizada, el aviso te muestra su serial para que lo envíes.</div>
+      <div class="ti-aviso ti-aviso--info">La hoja completa es un archivo .xlsx: no necesita calculadora ni número de serie. La app de regalo se instala como cualquier app de HP Prime: arrastra su carpeta .hpappdir con el Connectivity Kit.</div>
     `
   }
 
