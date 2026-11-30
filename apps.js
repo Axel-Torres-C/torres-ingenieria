@@ -536,6 +536,269 @@ const ENTRADAS_APPS = [
       </ol>
       <div class="ti-aviso ti-aviso--info">La hoja completa es un archivo .xlsx: no necesita calculadora ni número de serie. La app de regalo se instala como cualquier app de HP Prime: arrastra su carpeta .hpappdir con el Connectivity Kit.</div>
     `
+  },
+    /* ===================================================================
+     MUROS DE CERCO · HP Prime
+     =================================================================== */
+  {
+    id: 'muros-de-cerco',
+    titulo: 'Muros de Cerco',
+    version: 'v2.0',
+    calculadora: 'HP Prime',
+    fecha: 'Noviembre 2026',
+    precio: '',                                   // ← PENDIENTE: tu precio, ej. 'S/ 25.00 - $ 8.00'
+    ruta_demo: '',                                // ← vacío = «Demo próximamente»
+    imagen_portada: 'img/apps/cercos/portada.webp',
+    icono: 'img/apps/cercos/icono.png',
+    etiqueta: 'Nuevo',
+    normativa: 'E.070 · E.030 · E.060',
+    eslogan: 'Del paño a la columna armada. En tu HP Prime.',
+    resumen: 'Diseña muros de cerco de albañilería con la E.070: momento del paño con la Tabla 12, Mr ≥ Ms, espesor mínimo y la columna de confinamiento con su acero en lista. Trae 4 ejercicios resueltos.',
+    contenido_html: `
+      <p class="ti-lead">Diseña muros de cerco de albañilería en tu HP Prime. Eliges cómo se apoya el paño, la app busca cuántos paños cumplen Mr ≥ Ms y diseña la columna de confinamiento con su acero. Cada resultado muestra su fórmula con los números puestos.</p>
+
+      <div class="ti-normativa">
+        <span class="ti-norma"><b>E.070</b> Albañilería · Tabla 12 y cercos</span>
+        <span class="ti-norma"><b>E.030</b> Diseño sismorresistente · Z, U y C1</span>
+        <span class="ti-norma"><b>E.060</b> Concreto armado · columna</span>
+      </div>
+
+      <h3>Ocho pestañas. Del dato al acero.</h3>
+      <p>Datos, Paños, Muro, Columna, Acero, Final, Hoja y Ver, en el orden en que resuelves el cerco.</p>
+
+      <div class="ti-funciones">
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Datos</span>
+          <h4>Datos del cerco</h4>
+          <p>L, H, espesor, f'm, f't, γ, Z, U y C1 en celdas azules. C1, Z, U y γ se eligen de una lista.</p>
+          <img class="ti-pixel" src="img/apps/cercos/datos.png" alt="Pestaña Datos del cerco con solera: longitud, altura, espesor, f'm, f't, γ, Z, U y C1" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Paños</span>
+          <h4>Número de paños</h4>
+          <p>Para cada N: s, b/a, m de la Tabla 12, fm y As por cara. «Primer N» busca el menor que cumple.</p>
+          <img class="ti-pixel" src="img/apps/cercos/panos.png" alt="Tabla de paños del cerco con solera: N, s, b/a, m, fm y As por cara" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Muro</span>
+          <h4>Mr ≥ Ms</h4>
+          <p>Paso a paso del paño: caso de bordes, a, b/a, m, w, Ms, Mr y espesor mínimo e ≥ k·m·a².</p>
+          <img class="ti-pixel" src="img/apps/cercos/muro.png" alt="Pestaña Muro: paño con 4 bordes arriostrados, Ms 43.513 y Mr 56.250" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Columna</span>
+          <h4>Columna en voladizo</h4>
+          <p>Ancho tributario, w', Mu = w'·H²/2, d, Ku, cuantía y As por cara.</p>
+          <img class="ti-pixel" src="img/apps/cercos/columna.png" alt="Pestaña Columna: ancho tributario, momento Mu, cuantía y As de la columna de 25 x 15" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Acero</span>
+          <h4>Acero en lista</h4>
+          <p>Los 8 diámetros con su As por cara y la diferencia con el requerido; eliges el armado que cubre As.</p>
+          <img class="ti-pixel" src="img/apps/cercos/acero.png" alt="Pestaña Acero: diámetros de 6 mm a 1 pulgada con As por cara y estado" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Final</span>
+          <h4>Resultados</h4>
+          <p>Espesor, paños, Ms/Mr, espesor mínimo y columna, con el estado de cada verificación.</p>
+          <img class="ti-pixel" src="img/apps/cercos/final.png" alt="Pestaña Final: resultados del cerco con solera" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Hoja</span>
+          <h4>Hoja tipo Excel</h4>
+          <p>Todas las filas juntas. Toca un resultado y ves su fórmula con los números puestos.</p>
+          <img class="ti-pixel" src="img/apps/cercos/hoja.png" alt="Pestaña Hoja: coeficiente k, espesor mínimo y columna de confinamiento" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Ver</span>
+          <h4>Sección y acero colocado</h4>
+          <p>Seis dibujos: cerco, paño, Mr/Ms, sección, columna y resultados. Cada uno abre su fórmula.</p>
+          <img class="ti-pixel" src="img/apps/cercos/ver-seccion.png" alt="Sección de la columna de 25 x 15 con 2φ5/8 por cara" loading="lazy">
+        </article>
+      </div>
+
+      <h3>Dibujos, fórmulas y tablas</h3>
+      <div class="ti-capturas">
+        <figure class="ti-captura">
+          <img class="ti-pixel" src="img/apps/cercos/ver-cerco.png" alt="Elevación del cerco de 16 m con solera, 2 paños y 3 columnas" loading="lazy">
+          <figcaption>Cerco: elevación con sus paños y columnas.</figcaption>
+        </figure>
+        <figure class="ti-captura">
+          <img class="ti-pixel" src="img/apps/cercos/ver-mr-ms.png" alt="Barras de Ms contra Mr, fm contra f't y espesor mínimo contra adoptado" loading="lazy">
+          <figcaption>Mr/Ms: momento, tracción y espesor en barras.</figcaption>
+        </figure>
+        <figure class="ti-captura">
+          <img class="ti-pixel" src="img/apps/cercos/ver-columna.png" alt="Columna de 25 x 15 con estribos y diagrama de momento" loading="lazy">
+          <figcaption>Columna: estribos 1@5, 4@10, r@20 y diagrama de momento.</figcaption>
+        </figure>
+        <figure class="ti-captura">
+          <img class="ti-pixel" src="img/apps/cercos/ver-resultados.png" alt="Gráfico de uso: paño 77 %, espesor 77 % y acero 90 %" loading="lazy">
+          <figcaption>Resultados: uso de cada verificación (≤ 100 %).</figcaption>
+        </figure>
+        <figure class="ti-captura">
+          <img class="ti-pixel" src="img/apps/cercos/formula-acero.png" alt="Fórmula del acero colocado por cara con los números del ejercicio" loading="lazy">
+          <figcaption>Fórmula del acero colocado, con los datos del ejercicio.</figcaption>
+        </figure>
+        <figure class="ti-captura">
+          <img class="ti-pixel" src="img/apps/cercos/tabla-c1.png" alt="Tabla de valores de C1 de la E.070 y de la E.030" loading="lazy">
+          <figcaption>C1 de la E.070 y de la E.030-2018, para elegir en Datos.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Cuatro ejercicios resueltos incluidos</h3>
+      <p>Se abren desde la portada de la app. Cambias cualquier dato y se recalcula todo.</p>
+      <table class="ti-tabla">
+        <thead><tr><th>Ejercicio</th><th>Espesor · paños</th><th>Columna, por cara</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Cerco económico · 14.00 × 2.40 m</td><td>e = 14 cm · N = 4</td><td>2φ8mm</td><td><span class="ti-ok">Cumple</span></td></tr>
+          <tr><td>Cerco de 14 m · 14.00 × 2.90 m</td><td>e = 24 cm · N = 3</td><td>2φ12mm</td><td><span class="ti-ok">Cumple</span></td></tr>
+          <tr><td>Cerco con solera · 16.00 × 2.90 m</td><td>e = 15 cm · N = 2</td><td>2φ5/8</td><td><span class="ti-ok">Cumple</span></td></tr>
+          <tr><td>Cerco de Arequipa · 12.00 × 2.65 m</td><td>e = 14 cm · N = 4</td><td>2φ3/8</td><td><span class="ti-ok">Cumple</span></td></tr>
+        </tbody>
+      </table>
+
+      <ul class="ti-chips"><li>4 ejercicios resueltos</li><li>C1 de la E.070 y la E.030</li><li>Fórmula al tocar</li><li>Acero en lista</li><li>Edición táctil</li></ul>
+
+      <div class="ti-aviso ti-aviso--info">Con 4 bordes arriostrados la app toma <b>a = menor dimensión</b>, como la E.070. Si tu docente usa a = s, lo cambias en Datos › «a en caso 1».</div>
+
+      <h3>Instalación</h3>
+      <ol class="ti-pasos">
+        <li><b>Instala el HP Prime Connectivity Kit</b> en tu PC.</li>
+        <li><b>Descomprime el .zip.</b> Dentro está la carpeta <code>Cercos Examen.hpappdir</code> de la app.</li>
+        <li><b>Arrastra la carpeta .hpappdir</b> completa y sin renombrarla a «Biblioteca de aplicaciones», con la calculadora conectada. Luego ábrela con la tecla <kbd>Apps</kbd>.</li>
+      </ol>
+      <div class="ti-aviso ti-aviso--alerta">La licencia queda ligada al número de serie de una calculadora. En una calculadora no autorizada, el aviso de la app te muestra su serial.</div>
+    `
+  },
+
+  /* ===================================================================
+     MURO CONFINADO · HP Prime
+     =================================================================== */
+  {
+    id: 'muro-confinado',
+    titulo: 'Muro Confinado',
+    version: 'v1.2',
+    calculadora: 'HP Prime',
+    fecha: 'Noviembre 2026',
+    precio: '',                                   // ← PENDIENTE: tu precio, ej. 'S/ 30.00 - $ 9.00'
+    ruta_demo: '',                                // ← vacío = «Demo próximamente»
+    imagen_portada: 'img/apps/muro-conf/portada.webp',
+    icono: 'img/apps/muro-conf/icono.png',
+    etiqueta: 'Nuevo',
+    normativa: 'E.070',
+    eslogan: 'Del sismo al armado, piso por piso. En tu HP Prime.',
+    resumen: 'Diseña muros de albañilería confinada con la E.070 en todos los pisos: axial, agrietamiento diagonal, columnas, viga solera y estribos, con el acero elegido de una lista. Trae 2 ejemplos resueltos.',
+    contenido_html: `
+      <p class="ti-lead">Diseña un muro de albañilería confinada piso por piso en tu HP Prime: verificaciones de la E.070, columnas extremas e interiores, viga solera y estribos. Cada paño se edita por separado (L1, L2…) y cada resultado muestra su fórmula con los números puestos.</p>
+
+      <div class="ti-normativa">
+        <span class="ti-norma"><b>E.070</b> Albañilería · agrietamiento diagonal, columnas de confinamiento y viga solera</span>
+      </div>
+
+      <h3>Siete pestañas. Todo el muro.</h3>
+      <p>Datos, Muro, Columna, Solera, Resumen, Hoja y Ver, en el orden en que resuelves el ejercicio.</p>
+
+      <div class="ti-funciones">
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Datos</span>
+          <h4>Datos y cargas</h4>
+          <p>Geometría, paños, material y cargas de cada piso: fuerzas o cortantes, y CM y CV en tf/m o en tf.</p>
+          <img class="ti-pixel" src="img/apps/muro-conf/datos.png" alt="Pestaña Datos: muro de 10 m, 2 pisos, t = 24 cm, materiales y cargas por piso" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Muro</span>
+          <h4>Sismo moderado y severo</h4>
+          <p>Por piso: Pm, Pg, σm, esbeltez, α, Vm, control 0.55 Vm ≥ Ve y Vm1/Ve1 para el factor fu.</p>
+          <img class="ti-pixel" src="img/apps/muro-conf/muro.png" alt="Pestaña Muro: piso 1 con cargas, esfuerzo axial y agrietamiento diagonal" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Columna</span>
+          <h4>Columnas extrema e interior</h4>
+          <p>Pc, Vc, T, C, Asf, Ast, As, Acf, sección, An y estribos de cada columna.</p>
+          <img class="ti-pixel" src="img/apps/muro-conf/columna.png" alt="Pestaña Columna: fuerzas y diseño de la columna extrema del piso 1" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Solera</span>
+          <h4>Viga solera</h4>
+          <p>Ts, As, armado y estribos de la solera, y el refuerzo horizontal del piso.</p>
+          <img class="ti-pixel" src="img/apps/muro-conf/solera.png" alt="Pestaña Solera: tracción Ts, acero y refuerzo horizontal del piso 1" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Resumen</span>
+          <h4>Armado final</h4>
+          <p>Dibujo del muro y armado de columnas y solera; si algo falla, te dice qué revisar.</p>
+          <img class="ti-pixel" src="img/apps/muro-conf/resumen.png" alt="Pestaña Resumen: dibujo del muro y armado final, diseño completo cumple" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Hoja</span>
+          <h4>Hoja tipo Excel</h4>
+          <p>Celdas azules para editar. Toca un resultado y ves su fórmula con los números puestos.</p>
+          <img class="ti-pixel" src="img/apps/muro-conf/hoja.png" alt="Pestaña Hoja: datos del piso 1 y sismo moderado" loading="lazy">
+        </article>
+        <article class="ti-funcion">
+          <span class="ti-funcion__etiqueta">Pestaña Ver</span>
+          <h4>Dibujos por piso</h4>
+          <p>Muro, sismo, columna, estribos, solera y acero. Toca una cota para cambiar ese paño.</p>
+          <img class="ti-pixel" src="img/apps/muro-conf/ver-muro.png" alt="Elevación del muro de 2 pisos con fuerzas y paños L1 y L2" loading="lazy">
+        </article>
+      </div>
+
+      <h3>Dibujos, fórmulas y paños</h3>
+      <div class="ti-capturas">
+        <figure class="ti-captura">
+          <img class="ti-pixel" src="img/apps/muro-conf/ver-sismo.png" alt="Barras de capacidad Vm y demanda Vu de los pisos 1 y 2" loading="lazy">
+          <figcaption>Sismo: capacidad Vm contra demanda Vu de cada piso.</figcaption>
+        </figure>
+        <figure class="ti-captura">
+          <img class="ti-pixel" src="img/apps/muro-conf/ver-columna.png" alt="Sección de la columna extrema de 24 x 25 con 4φ3/4 + 2φ5/8" loading="lazy">
+          <figcaption>Columna: sección con sus barras, As requerido y colocado.</figcaption>
+        </figure>
+        <figure class="ti-captura">
+          <img class="ti-pixel" src="img/apps/muro-conf/ver-estribos.png" alt="Columna en elevación con sus estribos, Lo y cantidad" loading="lazy">
+          <figcaption>Estribos: Lo y cantidad por columna.</figcaption>
+        </figure>
+        <figure class="ti-captura">
+          <img class="ti-pixel" src="img/apps/muro-conf/ver-solera.png" alt="Estribos de la solera en cada paño y total" loading="lazy">
+          <figcaption>Solera: estribos de cada paño y total.</figcaption>
+        </figure>
+        <figure class="ti-captura">
+          <img class="ti-pixel" src="img/apps/muro-conf/formula-estribos.png" alt="Fórmula de la cantidad de estribos con los datos del ejemplo" loading="lazy">
+          <figcaption>Fórmula de los estribos, con los datos del ejemplo.</figcaption>
+        </figure>
+        <figure class="ti-captura">
+          <img class="ti-pixel" src="img/apps/muro-conf/panos.png" alt="Paños del muro: L1 y L2 de 5.00 m entre las columnas C1, C2 y C3" loading="lazy">
+          <figcaption>Paños: cambia L1, L2… o agrega y quita paños.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Ejemplo resuelto incluido</h3>
+      <p>El ejemplo 2 viene cargado: muro de 10.00 m, 2 pisos, t = 24 cm y 2 paños de 5.00 m.</p>
+      <table class="ti-tabla">
+        <thead><tr><th>Resultado</th><th>Valor</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>Esfuerzo axial, piso 1 (Fa = 9.75 kg/cm²)</td><td>σm = 1.24 kg/cm²</td><td><span class="ti-ok">Cumple</span></td></tr>
+          <tr><td>Agrietamiento diagonal, piso 1</td><td>Ve = 40.00 tf ≤ 0.55 Vm = 56.28 tf</td><td><span class="ti-ok">No se fisura</span></td></tr>
+          <tr><td>Amplificación al sismo severo</td><td>Vm1/Ve1 = 2.56 → fu = 2.56</td><td></td></tr>
+          <tr><td>Columna extrema, piso 1</td><td>24 × 25 cm · 4φ3/4 + 2φ5/8 · φ8mm 1@5, 7@6, r@25</td><td></td></tr>
+          <tr><td>Columna interior, piso 1</td><td>24 × 15 cm · 4φ3/4 · φ3/8 1@5, 8@5, r@25</td><td></td></tr>
+          <tr><td>Viga solera, piso 1</td><td>24 × 20 cm · 4φ5/8 · φ6mm 1@5, 4@10, r@25</td><td></td></tr>
+          <tr><td>Piso 2 (no agrietado)</td><td>Columnas 24 × 15 cm con 4φ1/2 y 4φ8mm · solera 4φ1/2</td><td></td></tr>
+          <tr><td>Diseño completo</td><td>Pisos 1 y 2</td><td><span class="ti-ok">Cumple</span></td></tr>
+        </tbody>
+      </table>
+
+      <ul class="ti-chips"><li>2 ejemplos resueltos</li><li>Paños L1, L2… editables</li><li>Fórmula al tocar</li><li>Acero en lista</li><li>Pasos del examen</li><li>Proyectos guardados</li></ul>
+
+      <div class="ti-aviso ti-aviso--info">Pisos superiores: si Vu ≥ Vm, el piso se diseña como el primero; si no, con las fórmulas de pisos no agrietados. El acero se elige de una lista que muestra solo los armados que dan el área requerida, del más barato al más caro.</div>
+
+      <h3>Instalación</h3>
+      <ol class="ti-pasos">
+        <li><b>Instala el HP Prime Connectivity Kit</b> en tu PC.</li>
+        <li><b>Descomprime el .zip.</b> Dentro está la carpeta <code>MURO CONF.hpappdir</code> de la app.</li>
+        <li><b>Arrastra la carpeta .hpappdir</b> completa y sin renombrarla a «Biblioteca de aplicaciones», con la calculadora conectada. Luego ábrela con la tecla <kbd>Apps</kbd>.</li>
+      </ol>
+      <div class="ti-aviso ti-aviso--alerta">La licencia queda ligada al número de serie de una calculadora. En una calculadora no autorizada, el aviso de la app te muestra su serial.</div>
+    `
   }
 
 ];
