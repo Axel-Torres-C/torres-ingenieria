@@ -546,7 +546,7 @@ const ENTRADAS_APPS = [
     version: 'v2.0',
     calculadora: 'HP Prime',
     fecha: 'Noviembre 2026',
-    precio: '',                                   // ← PENDIENTE: tu precio, ej. 'S/ 25.00 - $ 8.00'
+    precio: 'S/ 20.00 - $ 7.00',                                   // ← PENDIENTE: tu precio, ej. 'S/ 25.00 - $ 8.00'
     ruta_demo: '',                                // ← vacío = «Demo próximamente»
     imagen_portada: 'img/apps/cercos/portada.webp',
     icono: 'img/apps/cercos/icono.png',
@@ -680,7 +680,7 @@ const ENTRADAS_APPS = [
     version: 'v1.2',
     calculadora: 'HP Prime',
     fecha: 'Noviembre 2026',
-    precio: '',                                   // ← PENDIENTE: tu precio, ej. 'S/ 30.00 - $ 9.00'
+    precio: 'S/ 20.00 - $ 7.00',                                   // ← PENDIENTE: tu precio, ej. 'S/ 30.00 - $ 9.00'
     ruta_demo: '',                                // ← vacío = «Demo próximamente»
     imagen_portada: 'img/apps/muro-conf/portada.webp',
     icono: 'img/apps/muro-conf/icono.png',
